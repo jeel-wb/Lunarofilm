@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lunaro Films | Corporate &amp; Brand Cinema</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
+    <link rel="icon" type="image/png" href="assets/lunaro_exact_icon.png">
+    <link rel="apple-touch-icon" href="assets/lunaro_exact_icon.png">
+    <link rel="stylesheet" href="assets/Stylesheet/cinematic-3d.css">
+
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark: #0a0a0a;
+            --light: #f9f7f2;
+            --shadow: rgba(0, 0, 0, 0.15);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: var(--light);
+            overflow-x: hidden;
+            color: var(--dark);
+        }
+
+        .back-nav {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 999;
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid var(--gold);
+            padding: 10px 25px;
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--gold);
+            font-size: 12px;
+            font-weight: bold;
+            transition: 0.4s;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: var(--gold);
+            color: #fff;
+            transform: translateX(-5px);
+        }
+
+        .book-now-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: #fff;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            z-index: 999;
+            box-shadow: 0 10px 20px rgba(184, 154, 103, 0.3);
+            transition: 0.3s;
+        }
+
+        .book-now-btn:hover {
+            transform: scale(1.05);
+            background: var(--dark);
+        }
+
+        /* --- HERO & 3D SPLIT CINEMA (Unified across all 4 service pages) --- */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #050505;
+        }
+
+        .hero-bg-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 100vh;
+            object-fit: cover;
+            transform: translate(-50%, -50%) scale(1.1);
+            filter: blur(12px) brightness(0.3) contrast(1.1);
+            z-index: 0;
+            pointer-events: none;
+            will-change: transform, filter;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(5,5,5,0.9) 0%, rgba(5,5,5,0.4) 100%);
+            z-index: 1;
+        }
+
+        .hero-container {
+            position: relative;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 90%;
+            max-width: 1400px;
+            gap: 40px;
+            padding-top: 40px;
+        }
+
+        .hero-text {
+            flex: 1;
+            text-align: left;
+            padding-left: 2%;
+            animation: fadeUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+            opacity: 0;
+            transform: translateY(30px);
+        }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 6vw, 6.5rem);
+            color: #fff;
+            line-height: 1.1;
+            margin-bottom: 10px;
+            font-weight: 400;
+            text-shadow: 2px 5px 20px rgba(0,0,0,0.8);
+            letter-spacing: 1px;
+        }
+
+        .hero-text p {
+            color: #eaeaea;
+            font-family: 'Montserrat', sans-serif;
+            font-size: clamp(1rem, 1.5vw, 1.4rem);
+            letter-spacing: 2px;
+            font-weight: 200;
+            margin-left: 5px;
+        }
+
+        .hero-video-section {
+            flex: 1.2;
+            display: flex;
+            justify-content: flex-end;
+            perspective: 1200px;
+            animation: fadeLeft 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s forwards;
+            opacity: 0;
+            transform: translateX(40px);
+        }
+
+        @keyframes fadeLeft {
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .video-card-3d {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            aspect-ratio: 16 / 9;
+            border-radius: 16px;
+            transform-style: preserve-3d;
+            transform: rotateY(-12deg) rotateX(4deg) translateZ(0);
+            box-shadow: -20px 30px 50px rgba(0,0,0,0.8), 0 0 0 1px rgba(255,255,255,0.05) inset;
+            cursor: pointer;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.6s ease;
+            background: #000;
+            overflow: hidden;
+            will-change: transform;
+        }
+
+        .video-card-3d::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 40%, rgba(197, 160, 89, 0.5) 100%);
+            z-index: -1;
+            transform: translateZ(-1px);
+        }
+
+        .video-card-3d:hover {
+            transform: rotateY(-4deg) rotateX(2deg) translateY(-10px) translateZ(30px);
+            box-shadow: -10px 40px 70px rgba(0,0,0,0.9), 0 0 40px rgba(197, 160, 89, 0.25);
+        }
+
+        .floating-video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 16px;
+            display: block;
+            pointer-events: none;
+            opacity: 0.95;
+        }
+
+        .video-glass-border {
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            border: 1px solid rgba(255,255,255,0.15);
+            background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0) 100%);
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes float3D {
+            0% { transform: rotateY(-12deg) rotateX(4deg) translateY(0px); }
+            50% { transform: rotateY(-10deg) rotateX(6deg) translateY(-12px); }
+            100% { transform: rotateY(-12deg) rotateX(4deg) translateY(0px); }
+        }
+
+        .floating-active {
+            animation: float3D 6s ease-in-out infinite;
+        }
+
+        .video-card-3d:hover.floating-active {
+            animation-play-state: paused;
+        }
+
+        @media (min-width: 1440px) {
+            .hero-container { max-width: 1600px; gap: 80px; }
+            .hero-text h1 { font-size: 7.5rem; }
+            .video-card-3d { max-width: 850px; }
+        }
+
+        @media (max-width: 1024px) {
+            .hero-container {
+                flex-direction: column;
+                justify-content: center;
+                text-align: center;
+                gap: 50px;
+            }
+            .hero-text {
+                text-align: center;
+                padding-left: 0;
+                transform: translateY(20px);
+            }
+            .hero-text h1 { font-size: clamp(3.5rem, 8vw, 5rem); text-shadow: 2px 5px 15px rgba(0,0,0,0.6); }
+            .hero-text p { margin-left: 0; font-size: 1.2rem; }
+            .hero-video-section { justify-content: center; width: 100%; }
+            .video-card-3d { transform: rotateY(0) rotateX(5deg); max-width: 80%; }
+            .video-card-3d:hover { transform: rotateY(0) rotateX(0) translateY(-10px); }
+            .floating-active { animation: float3DMobile 6s ease-in-out infinite; }
+            @keyframes float3DMobile {
+                0% { transform: rotateX(5deg) translateY(0px); }
+                50% { transform: rotateX(8deg) translateY(-12px); }
+                100% { transform: rotateX(5deg) translateY(0px); }
+            }
+        }
+
+        @media (max-width: 820px) { .video-card-3d { max-width: 90%; } }
+        @media (max-width: 768px) { .hero { padding: 80px 0; } .hero-container { gap: 30px; } }
+        @media (max-width: 600px) { .video-card-3d { max-width: 95%; } }
+        @media (max-width: 480px) {
+            .video-card-3d { border-radius: 12px; }
+            .video-card-3d::before { border-radius: 14px; }
+            .video-glass-border { border-radius: 12px; }
+        }
+
+        /* GALLERY */
+        .gallery {
+            padding: 100px 5%;
+            background-color: var(--light);
+        }
+
+        .masonry {
+            column-count: 4;
+            column-gap: 15px;
+        }
+
+        .photo-item {
+            margin-bottom: 15px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 8px;
+            background: #e0e0e0;
+            transition: transform 0.4s ease;
+            box-shadow: 0 4px 15px var(--shadow);
+        }
+
+        .photo-item img {
+            width: 100%;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+            filter: brightness(0.95) contrast(1.05);
+        }
+
+        .photo-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.4));
+            z-index: 1;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .photo-item:hover::before { opacity: 1; }
+        .photo-item:hover img { transform: scale(1.08); }
+
+        .photo-item::after {
+            content: "LUNARO FILMS";
+            position: absolute;
+            bottom: 15px;
+            right: 15px;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 10px;
+            letter-spacing: 2px;
+            z-index: 2;
+            font-weight: 600;
+            opacity: 0;
+            transition: 0.4s;
+        }
+
+        .photo-item:hover::after { opacity: 1; }
+
+        @media (max-width:1024px) { .masonry { column-count: 3; } }
+        @media (max-width:768px) { .masonry { column-count: 2; } }
+        @media (max-width:480px) { .masonry { column-count: 1; } }
+
+        .video-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px,1fr));
+            gap: 25px;
+            padding: 50px 5%;
+        }
+
+        .video-card {
+            background: #000;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+        }
+
+        .video-thumb img {
+            width: 100%;
+            opacity: 0.7;
+            transition: 0.5s;
+        }
+
+        .video-card:hover .video-thumb img {
+            opacity: 0.4;
+            transform: scale(1.05);
+        }
+
+        .video-thumb i {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: #fff;
+            font-size: 40px;
+            z-index: 2;
+        }
+
+        footer {
+            background: #000;
+            color: #fff;
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display';
+            color: var(--gold);
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+
+        .footer-socials { margin: 20px 0; }
+
+        .footer-socials i {
+            font-size: 20px;
+            margin: 0 15px;
+            color: var(--gold);
+            cursor: pointer;
+        }
+
+        @media (max-width: 375px) {
+            .hero-text h1 { font-size: 2.6rem; }
+            .back-btn { padding: 8px 18px; font-size: 10px; }
+            .book-now-btn { padding: 10px 20px; font-size: 11px; }
+        }
+    </style>
+</head>
+<body>
+
+<nav class="back-nav">
+    <a href="index.html" onclick="if(history.length>1){history.back();return false;}" class="back-btn" data-magnetic><i class="fas fa-arrow-left"></i> BACK</a>
+</nav>
+
+<a href="Book/book.html" class="book-now-btn" data-magnetic>BOOK YOUR STORY</a>
+
+<section class="hero">
+    <img class="hero-bg-video" src="https://res.cloudinary.com/dgt2qa9fm/image/upload/v1783887498/Corporate_zmc1ds.jpg" alt="" aria-hidden="true">
+    <div class="hero-overlay"></div>
+    <div class="lf-hero-vignette" aria-hidden="true"></div>
+
+    <div class="hero-container">
+        <div class="hero-text">
+            <h1 class="ln"><span>Brand Cinema</span></h1>
+            <p class="ln"><span>Commercials &amp; Corporate Stories</span></p>
+        </div>
+
+        <div class="hero-video-section">
+            <div class="video-card-3d" id="teaserCard">
+                <div class="video-glass-border"></div>
+                <img class="floating-video lf-ken-burns" src="https://res.cloudinary.com/dgt2qa9fm/image/upload/v1783887498/Corporate_zmc1ds.jpg" alt="Lunaro Films Corporate Cinema">
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="gallery">
+    <h2 data-reveal style="text-align:center; color:var(--dark); font-family:'Playfair Display'; margin-bottom:40px; font-size: 2.5rem;"><span class="ln"><span>The Gallery</span></span></h2>
+    <div class="masonry" id="gallery"></div>
+</section>
+
+<section style="background:var(--dark); color: #fff;">
+    <h2 data-reveal style="text-align:center; color:var(--gold); padding-top:60px; font-family:'Playfair Display'; font-size: 2.5rem;"><span class="ln"><span>Cinematic Films</span></span></h2>
+    <div class="video-grid" id="videos"></div>
+</section>
+
+<footer>
+    <div class="footer-logo">Lunaro Films</div>
+    <p>We capture the soul of your brand &amp; vision.</p>
+    <div class="footer-socials">
+        <a href="https://www.instagram.com/lunarofilms?igsh=MXI1eGE0OXZubGg5bw=="><i class="fab fa-instagram"></i></a>
+    </div>
+    <p style="font-size: 12px; opacity: 0.5;">&copy; 2025 Lunaro Films. All Rights Reserved.</p>
+</footer>
+
+<div id="lightbox" onclick="if(event.target === this) this.style.display='none'">
+    <button id="prevBtn" class="lf-lb-btn" aria-label="Previous" onclick="event.stopPropagation(); changeImage(-1)"><i class="fas fa-chevron-left"></i></button>
+    <img id="lightImg" onclick="event.stopPropagation()" alt="Corporate film still">
+    <button id="nextBtn" class="lf-lb-btn" aria-label="Next" onclick="event.stopPropagation(); changeImage(1)"><i class="fas fa-chevron-right"></i></button>
+    <button class="lf-lb-close" aria-label="Close" onclick="event.stopPropagation(); document.getElementById('lightbox').style.display='none'">&times;</button>
+</div>
+
+<script>
+const corporateImages = [
+    "https://res.cloudinary.com/dgt2qa9fm/image/upload/v1783887498/Corporate_zmc1ds.jpg",
+    "https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?fm=jpg&q=80&w=1200&auto=format&fit=crop",
+    "https://images.pexels.com/photos/29043650/pexels-photo-29043650.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
+    "https://images.unsplash.com/photo-1730134322176-862f1cf9bc9f?fm=jpg&q=80&w=1200&auto=format&fit=crop",
+    "https://images.pexels.com/photos/31129059/pexels-photo-31129059.jpeg?cs=srgb&dl=pexels-kerim-isazade-2148708032-31129059.jpg&fm=jpg",
+    "https://images.pexels.com/photos/19224453/pexels-photo-19224453/free-photo-of-professional-filming-equipment.jpeg",
+    "https://images.pexels.com/photos/31737860/pexels-photo-31737860/free-photo-of-modern-luxury-house-at-night-with-lights.jpeg?cs=tinysrgb&dpr=1&w=500"
+];
+
+let currentIndex = 0;
+const lightbox = document.getElementById("lightbox");
+const lightImg = document.getElementById("lightImg");
+
+function openImage(index) {
+    currentIndex = index;
+    lightImg.src = corporateImages[currentIndex];
+    lightbox.style.display = "flex";
+}
+
+function changeImage(step) {
+    currentIndex += step;
+    if (currentIndex >= corporateImages.length) currentIndex = 0;
+    if (currentIndex < 0) currentIndex = corporateImages.length - 1;
+    lightImg.src = corporateImages[currentIndex];
+}
+
+const gallery = document.getElementById("gallery");
+corporateImages.forEach((imgUrl, index) => {
+    let div = document.createElement("div");
+    div.className = "photo-item";
+    div.setAttribute("data-tilt-3d", "");
+    div.setAttribute("data-tilt-max", "3");
+
+    let img = document.createElement("img");
+    img.src = imgUrl;
+    img.loading = "lazy";
+    img.decoding = "async";
+    img.draggable = false;
+    img.onclick = (e) => e.preventDefault();
+
+    div.appendChild(img);
+    div.onclick = () => openImage(index);
+    gallery.appendChild(div);
+});
+
+const vids = [
+    {
+        link: "https://www.instagram.com/lunarofilms?igsh=MXI1eGE0OXZubGg5bw==",
+        thumb: "https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?fm=jpg&q=80&w=1200&auto=format&fit=crop"
+    },
+    {
+        link: "https://www.instagram.com/lunarofilms?igsh=MXI1eGE0OXZubGg5bw==",
+        thumb: "https://images.pexels.com/photos/29043650/pexels-photo-29043650.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200"
+    },
+    {
+        link: "https://www.instagram.com/lunarofilms?igsh=MXI1eGE0OXZubGg5bw==",
+        thumb: "https://images.unsplash.com/photo-1730134322176-862f1cf9bc9f?fm=jpg&q=80&w=1200&auto=format&fit=crop"
+    }
+];
+
+const videoDiv = document.getElementById("videos");
+vids.forEach(v => {
+    let card = document.createElement("div");
+    card.className = "video-card";
+    card.setAttribute("data-tilt-3d", "");
+    card.setAttribute("data-tilt-max", "5");
+    card.onclick = () => window.open(v.link, "_blank", "noopener,noreferrer");
+    card.innerHTML = `
+        <div class="video-thumb">
+            <img src="${v.thumb}" draggable="false" loading="lazy">
+            <i class="fas fa-play-circle"></i>
+        </div>
+    `;
+    videoDiv.appendChild(card);
+});
+
+document.addEventListener("keydown", (e) => {
+    if (lightbox.style.display === "flex") {
+        if (e.key === "ArrowRight") changeImage(1);
+        if (e.key === "ArrowLeft") changeImage(-1);
+        if (e.key === "Escape") lightbox.style.display = "none";
+    }
+});
+
+let startX = 0;
+lightbox.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; });
+lightbox.addEventListener("touchend", (e) => {
+    let diff = startX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 50) changeImage(diff > 0 ? 1 : -1);
+});
+
+const teaserCard = document.getElementById("teaserCard");
+if (teaserCard) {
+    setTimeout(() => teaserCard.classList.add("floating-active"), 1500);
+}
+
+document.addEventListener("contextmenu", e => e.preventDefault());
+document.addEventListener("dragstart", e => e.preventDefault());
+document.addEventListener("keydown", function (e) {
+    if (e.key === "F12") e.preventDefault();
+    if (e.ctrlKey && e.shiftKey && e.key === "I") e.preventDefault();
+    if (e.ctrlKey && e.key === "U") e.preventDefault();
+    if (e.key === "PrintScreen") {
+        document.body.style.background = "black";
+        setTimeout(() => document.body.style.background = "", 100);
+    }
+});
+</script>
+<script src="assets/Script/lenis.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="assets/Script/cinematic-3d.js" defer></script>
+</body>
+</html>
