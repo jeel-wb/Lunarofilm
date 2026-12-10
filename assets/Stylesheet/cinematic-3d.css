@@ -1,406 +1,1040 @@
 /* ==========================================================================
-   LUNARO FILMS — CINEMATIC 3D & CASA NOPAL MOTION LAYER
-   Preserves 100% of existing design tokens, colors, typography, and layout.
-   Integrates: Lenis smooth scroll, Curtain Stamp Loader, Hero Cursor Photo
-   Trail, Masked Line Reveals (.ln > span), Word-by-Word Scroll Scrub,
-   Scroll-Tilted Cards, Cursor Hover Preview, Drifting 3D Polaroid Strip,
-   Continuous Film Ticker, Magnetic Buttons, Three.js Bokeh & 3D Glare.
+   LUNARO FILMS — MASTER CORRECTED EDITORIAL & 3D SPATIAL DESIGN SYSTEM
+   Preserves 100% of client-approved color palette:
+     --bg-color: #fdfcf8 | --pastel-highlight: #f2e8dc | --accent-color: #d2b48c
+     --gold: #c5a059 | --text-color: #4a4a4a | --dark: #1a1a1a / #0a0a0a
+   Design language: Ventra storytelling + XQL grid discipline +
+                    Sony Walkman spatial 3D + Nama photographic clarity.
    ========================================================================== */
 
 :root {
-    --lf-ease-cinema: cubic-bezier(0.22, 1, 0.36, 1);
-    --lf-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-    --lf-gold-glow: rgba(197, 160, 89, 0.28);
+    --lf-font-display: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    --lf-font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+    --lf-font-script: 'Pinyon Script', cursive;
+
+    --lf-ivory: #fdfcf8;
+    --lf-parchment: #f2e8dc;
+    --lf-champagne: #d2b48c;
+    --lf-gold: #c5a059;
+    --lf-gold-deep: #8f6d2c;
+    --lf-charcoal: #3b3630;
+    --lf-ink: #1a1a1a;
+    --lf-obsidian: #0a0a0a;
+
+    --lf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --lf-perspective: 1400px;
 }
 
-/* Prevent horizontal overflow from 3D transforms */
+/* Native browser scrolling — zero artificial input lag */
+html {
+    scroll-behavior: auto;
+}
+
 html, body {
-    overflow-x: hidden;
+    overflow-x: clip;
+    font-family: var(--lf-font-body);
+    color: var(--lf-charcoal);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
 
-/* --- 1. CURTAIN STAMP LOADER (ROTATING EMBLEM + EXIT REVEAL) --- */
-.lf-loader {
-    position: fixed;
-    inset: 0;
-    z-index: 100000;
-    background: radial-gradient(circle at center, #161412 0%, #0a0a0a 72%);
-    color: #fdfcf8;
-    display: flex;
-    flex-direction: column;
+h1, h2, h3, .section-title, .footer-logo {
+    font-family: var(--lf-font-display) !important;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* Restrained romantic script accent — never competes with main heading */
+.lf-script {
+    font-family: var(--lf-font-script);
+    font-weight: 400;
+    font-style: normal;
+    line-height: 1.15;
+    color: var(--lf-gold-deep);
+}
+.lf-script-light {
+    font-family: var(--lf-font-script);
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--lf-champagne);
+}
+
+.lf-eyebrow {
+    display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 18px;
-    transition: transform 0.95s var(--lf-ease-cinema), opacity 0.75s var(--lf-ease-cinema);
-    will-change: transform, opacity;
-}
-.lf-loader.out {
-    transform: translateY(-100%);
-    opacity: 0;
-    pointer-events: none;
-}
-.lf-loader-mark {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-    padding: 12px 20px;
-    transition: transform 0.65s var(--lf-ease-cinema), opacity 0.55s ease;
-}
-.lf-loader.out .lf-loader-mark {
-    transform: translateY(-28px) scale(0.92);
-    opacity: 0;
-}
-.lf-loader-emblem {
-    width: 78px;
-    height: 78px;
-    object-fit: contain;
-    opacity: 0;
-    transform: scale(0.65) rotate(-180deg);
-    filter: drop-shadow(0 0 18px rgba(197, 160, 89, 0.38));
-    transition: opacity 0.6s var(--lf-ease-cinema), transform 1.15s var(--lf-ease-cinema);
-    will-change: transform, opacity;
-}
-.lf-loader.in .lf-loader-emblem {
-    opacity: 1;
-    transform: scale(1) rotate(360deg);
-}
-.lf-loader-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.45rem;
-    letter-spacing: 0.24em;
-    text-transform: uppercase;
-    color: #fdfcf8;
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.6s var(--lf-ease-cinema) 0.2s, transform 0.6s var(--lf-ease-cinema) 0.2s;
-}
-.lf-loader-stamp {
-    font-family: 'Montserrat', 'Raleway', sans-serif;
+    gap: 12px;
+    font-family: var(--lf-font-body);
     font-size: 0.72rem;
-    letter-spacing: 0.36em;
+    font-weight: 700;
+    letter-spacing: 0.26em;
     text-transform: uppercase;
-    color: #c5a059;
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.6s var(--lf-ease-cinema) 0.32s, transform 0.6s var(--lf-ease-cinema) 0.32s;
+    color: var(--lf-gold-deep);
 }
-.lf-loader.in .lf-loader-title,
-.lf-loader.in .lf-loader-stamp {
-    opacity: 1;
-    transform: translateY(0);
-}
-
-/* --- 2. PAGE TRANSITION CURTAIN --- */
-.lf-curtain {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    background: #0a0a0a;
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.4s var(--lf-ease-cinema);
-}
-.lf-curtain.is-active {
-    opacity: 1;
-    pointer-events: all;
+.lf-eyebrow::before {
+    content: '';
+    width: 26px;
+    height: 1px;
+    background: var(--lf-champagne);
+    display: inline-block;
 }
 
-/* --- 3. WEBGL AMBIENT BOKEH CANVAS --- */
-.lf-webgl-canvas {
+/* --- 1. CLEAN FULL-BLEED CINEMATIC HERO (NO FLOATING COLLAGE BOXES) --- */
+.lf-hero {
+    position: relative;
+    height: min(88vh, 840px);
+    min-height: 580px;
+    width: 100%;
+    overflow: hidden;
+    background: #141210;
+    display: flex;
+    flex-direction: column;
+}
+#lfHero {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    min-height: inherit;
+}
+
+.lf-hero-slides {
     position: absolute;
     inset: 0;
+}
+
+.lf-hero-slide {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.03);
+    transition: opacity 0.85s var(--lf-ease), transform 1.2s var(--lf-ease), visibility 0s linear 0.85s;
+}
+.lf-hero-slide.is-active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    transition: opacity 0.85s var(--lf-ease), transform 1.2s var(--lf-ease), visibility 0s linear 0s;
+    z-index: 2;
+}
+
+.lf-hero-slide img {
     width: 100%;
     height: 100%;
-    pointer-events: none;
-    z-index: 3;
-    opacity: 0.78;
-    mix-blend-mode: screen;
-}
-
-/* --- 4. HERO CINEMATIC DEPTH, VIGNETTE & CURSOR PHOTO TRAIL --- */
-.hero {
-    transform-style: preserve-3d;
-}
-
-.lf-hero-vignette {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2;
-    background: radial-gradient(ellipse at center, transparent 48%, rgba(0, 0, 0, 0.42) 100%);
-}
-
-.lf-hero-trail {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 4;
-    overflow: hidden;
-}
-
-.lf-trail-img {
-    position: fixed;
-    width: clamp(130px, 14vw, 200px);
-    aspect-ratio: 4 / 5;
     object-fit: cover;
-    border-radius: 6px;
-    border: 2px solid rgba(253, 252, 248, 0.85);
-    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.45);
-    pointer-events: none;
-    z-index: 9;
-    transform-origin: center center;
-    will-change: transform, opacity;
+    object-position: center 26%;
+    display: block;
 }
 
-/* Subtle homepage hero scroll cue preserving original visual balance */
-.lf-hero-scroll-cue {
+/* Balanced editorial gradient — keeps subject bright and text crisp */
+.lf-hero-scrim {
     position: absolute;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%);
+    inset: 0;
+    z-index: 4;
+    pointer-events: none;
+    background:
+        linear-gradient(90deg, rgba(16, 13, 10, 0.68) 0%, rgba(16, 13, 10, 0.28) 46%, rgba(16, 13, 10, 0.06) 100%),
+        linear-gradient(180deg, rgba(16, 13, 10, 0.14) 0%, rgba(16, 13, 10, 0.02) 45%, rgba(16, 13, 10, 0.72) 100%);
+}
+
+.lf-hero-inner {
+    position: relative;
     z-index: 6;
+    height: 100%;
+    max-width: 1340px;
+    margin: 0 auto;
+    padding: 40px 44px 36px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 28px;
+}
+
+.lf-hero-copy {
+    max-width: 600px;
+    color: var(--lf-ivory);
+}
+
+.lf-hero-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--lf-champagne);
+    margin-bottom: 10px;
+}
+.lf-hero-kicker::before {
+    content: '';
+    width: 28px;
+    height: 1px;
+    background: var(--lf-champagne);
+}
+
+.lf-hero-script {
+    display: block;
+    font-family: var(--lf-font-script);
+    font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+    color: var(--lf-champagne);
+    line-height: 1.1;
+    margin-bottom: 6px;
+    min-height: 1.1em;
+}
+
+.lf-hero-title {
+    font-family: var(--lf-font-display) !important;
+    font-size: clamp(2.8rem, 5.6vw, 4.9rem);
+    font-weight: 500;
+    line-height: 1.02;
+    color: var(--lf-ivory);
+    margin-bottom: 14px;
+    text-shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+}
+
+.lf-hero-sub {
+    font-size: clamp(0.95rem, 1.25vw, 1.04rem);
+    color: rgba(253, 252, 248, 0.92);
+    max-width: 480px;
+    line-height: 1.65;
+    margin-bottom: 24px;
+}
+
+.lf-hero-bottom {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding-top: 18px;
+    border-top: 1px solid rgba(253, 252, 248, 0.18);
+}
+
+.lf-hero-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+.lf-btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    padding: 13px 28px;
+    background: linear-gradient(135deg, #dcc19c 0%, #c8a675 100%);
+    color: #14110d;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    border-radius: 999px;
+    border: 1px solid rgba(242, 224, 196, 0.75);
+    box-shadow: 0 10px 26px rgba(14, 11, 8, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    transition: background 0.3s var(--lf-ease), color 0.3s var(--lf-ease), transform 0.3s var(--lf-ease), box-shadow 0.3s var(--lf-ease);
+}
+.lf-btn-primary i {
+    transition: transform 0.3s var(--lf-ease);
+}
+.lf-btn-primary:hover {
+    background: var(--lf-ivory);
+    color: var(--lf-ink);
+    border-color: var(--lf-ivory);
+    transform: translateY(-2px);
+    box-shadow: 0 16px 34px rgba(14, 11, 8, 0.42);
+}
+.lf-btn-primary:hover i {
+    transform: translateX(4px);
+}
+
+.lf-btn-ghost {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    padding: 8px 18px;
-    border-radius: 999px;
-    background: rgba(10, 10, 10, 0.48);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    border: 1px solid rgba(210, 180, 140, 0.4);
-    color: #fdfcf8;
+    padding: 13px 26px;
+    background: rgba(16, 13, 10, 0.48);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    color: var(--lf-ivory);
     font-size: 0.72rem;
-    letter-spacing: 0.22em;
+    font-weight: 600;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
-    pointer-events: auto;
-    transition: background 0.3s ease, transform 0.3s ease;
+    border-radius: 999px;
+    border: 1px solid rgba(210, 180, 140, 0.52);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.22);
+    transition: background 0.3s var(--lf-ease), border-color 0.3s var(--lf-ease), color 0.3s var(--lf-ease), transform 0.3s var(--lf-ease);
 }
-.lf-hero-scroll-cue:hover {
-    background: rgba(197, 160, 89, 0.85);
-    transform: translateX(-50%) translateY(-2px);
-}
-
-/* --- 5. MASKED LINE REVEAL (.ln > span) & SCRUBBED WORDS --- */
-.ln {
-    display: block;
-    overflow: hidden;
-}
-.ln > span {
-    display: inline-block;
-    transform: translateY(112%);
-    transition: transform 0.85s var(--lf-ease-out);
-    will-change: transform;
-}
-.is-in .ln > span,
-.hero-ready .ln > span {
-    transform: translateY(0);
+.lf-btn-ghost:hover {
+    background: rgba(210, 180, 140, 0.22);
+    border-color: var(--lf-ivory);
+    transform: translateY(-2px);
 }
 
-[data-reveal] {
-    opacity: 0;
-    transform: translateY(22px);
-    transition: opacity 0.8s var(--lf-ease-out), transform 0.8s var(--lf-ease-out);
+/* Unified Luxury Glass Dock for Hero Category Controls (Single Row, Aesthetic Pills) */
+.lf-hero-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: nowrap;
+    padding: 5px;
+    background: rgba(14, 12, 10, 0.56);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(210, 180, 140, 0.32);
+    border-radius: 999px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
 }
-[data-reveal].is-in {
-    opacity: 1;
-    transform: translateY(0);
+.lf-hero-dot {
+    background: transparent;
+    border: 1px solid transparent;
+    color: rgba(253, 252, 248, 0.84);
+    font-family: var(--lf-font-body);
+    font-size: 0.67rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    padding: 8px 15px;
+    border-radius: 999px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.28s var(--lf-ease), color 0.28s var(--lf-ease), border-color 0.28s var(--lf-ease), box-shadow 0.28s var(--lf-ease);
+}
+.lf-hero-dot:hover {
+    color: var(--lf-ivory);
+    background: rgba(210, 180, 140, 0.16);
+}
+.lf-hero-dot.is-active {
+    background: linear-gradient(135deg, #dcc19c 0%, #c8a675 100%);
+    color: #14110d;
+    border-color: rgba(242, 224, 196, 0.6);
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
 }
 
-[data-scrub] .w {
-    display: inline-block;
-    transition: opacity 0.28s linear, color 0.28s linear;
-    opacity: 0.26;
-}
-
-/* --- 6. CONTINUOUS CINEMA TICKER (CASA NOPAL MARQUEE) --- */
+/* --- 2. FIXED UNCLIPPED CINEMA MARQUEE --- */
 .lf-ticker-wrap {
     width: 100%;
     overflow: hidden;
     background: #1a1a1a;
-    color: #f2e8dc;
-    border-top: 1px solid rgba(210, 180, 140, 0.25);
-    border-bottom: 1px solid rgba(210, 180, 140, 0.25);
-    padding: 14px 0;
+    color: var(--lf-parchment);
+    border-top: 1px solid rgba(210, 180, 140, 0.28);
+    border-bottom: 1px solid rgba(210, 180, 140, 0.28);
+    padding: 16px 0;
+    line-height: 1.45;
+    display: flex;
+    align-items: center;
+    position: relative;
+    z-index: 5;
 }
 .lf-ticker-track {
     display: flex;
+    align-items: center;
     width: max-content;
     white-space: nowrap;
-    gap: 38px;
-    animation: lfTicker 32s linear infinite;
-    will-change: transform;
+    gap: 44px;
+    animation: lfTicker 38s linear infinite;
 }
-.lf-ticker-wrap:hover .lf-ticker-track {
-    animation-play-state: paused;
-}
+.lf-ticker-wrap:hover .lf-ticker-track { animation-play-state: paused; }
 .lf-ticker-item {
     display: inline-flex;
     align-items: center;
-    gap: 18px;
-    font-family: 'Playfair Display', serif;
-    font-size: 0.98rem;
+    gap: 22px;
+    font-family: var(--lf-font-display);
+    font-size: 1.08rem;
+    line-height: 1.4;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: #fdfcf8;
+    color: var(--lf-ivory);
+    padding: 2px 0;
 }
 .lf-ticker-dot {
     width: 5px;
     height: 5px;
     border-radius: 50%;
-    background: #c5a059;
+    background: var(--lf-gold);
     display: inline-block;
+    flex-shrink: 0;
 }
 @keyframes lfTicker {
     from { transform: translate3d(0, 0, 0); }
     to   { transform: translate3d(-50%, 0, 0); }
 }
 
-/* --- 8. CURSOR HOVER PREVIEW (CASA NOPAL .cursor-preview) --- */
-.lf-cursor-preview {
-    position: fixed;
+/* --- 3. REPAIRED ABOUT US — 100% VISIBLE TEAM PHOTO & READABLE TEXT --- */
+.lf-about {
+    max-width: 1220px;
+    margin: 92px auto;
+    padding: 0 36px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: center;
+    gap: 68px;
+}
+
+.lf-about-visual {
+    position: relative;
+    perspective: 1200px;
+    padding: 16px 0 0 16px;
+}
+/* Subtle architectural frame BEHIND the team photo — never covers anyone */
+.lf-about-backdrop {
+    position: absolute;
     top: 0;
     left: 0;
-    width: 220px;
-    aspect-ratio: 4 / 3;
-    border-radius: 8px;
-    overflow: hidden;
-    border: 2px solid rgba(197, 160, 89, 0.85);
-    box-shadow: 0 24px 55px rgba(0, 0, 0, 0.35);
+    width: 86%;
+    height: 86%;
+    border: 1px solid rgba(210, 180, 140, 0.65);
+    border-radius: 4px;
     pointer-events: none;
-    z-index: 950;
-    opacity: 0;
-    transform: translate3d(-999px, -999px, 0) scale(0.86);
-    transition: opacity 0.26s ease, transform 0.32s var(--lf-ease-out);
-    background: #0a0a0a;
+    z-index: 1;
 }
-.lf-cursor-preview.is-visible {
-    opacity: 1;
+.lf-about-primary {
+    position: relative;
+    z-index: 2;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--lf-parchment);
+    box-shadow: 0 24px 52px rgba(26, 22, 16, 0.12);
+    border: 1px solid rgba(210, 180, 140, 0.45);
 }
-.lf-cursor-preview img {
+.lf-about-primary img {
     width: 100%;
-    height: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
+    object-position: center top;
     display: block;
 }
 
-/* --- 9. 3D TILT & SPECULAR LIGHT REFLECTION --- */
-[data-tilt-3d] {
-    transform-style: preserve-3d;
-    will-change: transform;
-    position: relative;
+.lf-about-copy h2 {
+    font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+    color: var(--lf-ink);
+    margin: 10px 0 22px;
+    line-height: 1.06;
+}
+/* Always 100% opaque, crisp, readable body copy */
+.lf-about-copy p {
+    font-size: 1.03rem;
+    line-height: 1.82;
+    color: #2f2a24;
+    opacity: 1 !important;
+    margin-bottom: 18px;
+}
+.lf-about-copy strong {
+    color: var(--lf-ink);
+    font-weight: 700;
 }
 
-.lf-glare {
+/* --- 4. GENUINE 3D SPATIAL CAMERA EXHIBITION (THREE.JS + CSS 3D FALLBACK) --- */
+.lf-exhibition-section {
+    position: relative;
+    background: linear-gradient(180deg, var(--lf-ivory) 0%, var(--lf-parchment) 50%, var(--lf-ivory) 100%);
+    padding: 84px 0 88px;
+    border-top: 1px solid rgba(210, 180, 140, 0.35);
+    border-bottom: 1px solid rgba(210, 180, 140, 0.35);
+    overflow: hidden;
+}
+
+.lf-exhibition-header {
+    max-width: 1220px;
+    margin: 0 auto 30px;
+    padding: 0 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+.lf-exhibition-header h2 {
+    font-size: clamp(2.3rem, 4.2vw, 3.5rem);
+    color: var(--lf-ink);
+    line-height: 1.05;
+    margin-top: 8px;
+}
+.lf-exhibition-note {
+    max-width: 410px;
+    font-size: 0.95rem;
+    color: var(--lf-charcoal);
+    line-height: 1.65;
+}
+
+.lf-webgl-stage {
+    position: relative;
+    width: 100%;
+    height: clamp(420px, 58vh, 560px);
+    perspective: 1400px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 48%, rgba(253, 252, 248, 0.6) 0%, rgba(242, 232, 220, 0.35) 100%);
+}
+
+.lf-webgl-canvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    z-index: 2;
+}
+
+/* Polished CSS 3D Spatial Fallback (automatically hidden when WebGL is active) */
+.lf-css3d-fallback {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 24px 36px;
+    transform-style: preserve-3d;
+    z-index: 1;
+}
+.lf-webgl-stage.has-webgl .lf-css3d-fallback {
+    opacity: 0;
+    pointer-events: none;
+}
+.lf-fallback-plane {
+    width: clamp(190px, 21vw, 280px);
+    aspect-ratio: 4 / 5;
+    background: var(--lf-ivory);
+    padding: 8px;
+    border: 1px solid rgba(210, 180, 140, 0.55);
+    box-shadow: 0 22px 44px rgba(26, 22, 16, 0.16);
+    transform-style: preserve-3d;
+}
+.lf-fallback-plane:nth-child(1) { transform: translateZ(-70px) rotateY(16deg) translateY(12px); }
+.lf-fallback-plane:nth-child(2) { transform: translateZ(45px) rotateY(4deg) translateY(-8px); }
+.lf-fallback-plane:nth-child(3) { transform: translateZ(15px) rotateY(-10deg) translateY(10px); }
+.lf-fallback-plane:nth-child(4) { transform: translateZ(-70px) rotateY(-18deg) translateY(-6px); }
+.lf-fallback-plane img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+}
+
+/* Sony Walkman-inspired Interactive Chapter Controls */
+.lf-exhibition-bar {
+    max-width: 1220px;
+    margin: 24px auto 0;
+    padding: 0 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+.lf-exhibition-controls {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+}
+.lf-exh-btn {
+    padding: 9px 16px;
+    background: var(--lf-ivory);
+    border: 1px solid rgba(197, 160, 89, 0.55);
+    color: var(--lf-ink);
+    font-family: var(--lf-font-body);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+.lf-exh-btn:hover {
+    background: var(--lf-ink);
+    color: var(--lf-ivory);
+    border-color: var(--lf-ink);
+}
+.lf-exh-status {
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lf-charcoal);
+}
+
+/* --- 5. OUR SERVICES — 4 AUTHENTIC ART-DIRECTED COVERS --- */
+.lf-services {
+    background: var(--lf-parchment);
+    padding: 92px 36px;
+}
+.lf-services-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+.lf-services-head {
+    text-align: center;
+    max-width: 620px;
+    margin: 0 auto 50px;
+}
+.lf-services-head h2 {
+    font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+    color: var(--lf-ink);
+    margin: 10px 0 12px;
+}
+.lf-services-head p { color: var(--lf-charcoal); font-size: 0.98rem; }
+
+.lf-service-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.lf-service-card {
+    background: var(--lf-ivory);
+    border: 1px solid rgba(210, 180, 140, 0.48);
+    border-radius: 4px;
+    overflow: hidden;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    text-align: left;
+    transition: transform 0.35s var(--lf-ease), box-shadow 0.35s var(--lf-ease), border-color 0.3s ease;
+}
+.lf-service-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--lf-gold);
+    box-shadow: 0 22px 44px rgba(26, 22, 16, 0.14);
+}
+.lf-service-media {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    background: #1a1714;
+}
+.lf-service-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 22%;
+    transition: transform 0.7s var(--lf-ease);
+}
+.lf-service-card:hover .lf-service-media img { transform: scale(1.05); }
+.lf-service-index {
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 3;
+    padding: 5px 10px;
+    background: rgba(253, 252, 248, 0.94);
+    color: var(--lf-ink);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    border-radius: 2px;
+}
+.lf-service-body {
+    padding: 22px 22px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+.lf-service-body .lf-service-icon { color: var(--lf-gold-deep); font-size: 0.98rem; }
+.lf-service-body h3 { font-size: 1.62rem; color: var(--lf-ink); line-height: 1.12; }
+.lf-service-body p { font-size: 0.9rem; color: var(--lf-charcoal); line-height: 1.55; margin-bottom: 8px; }
+.lf-service-link {
+    margin-top: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lf-gold-deep);
+}
+
+/* --- 6. REPAIRED WEDDING COLLECTION SHOWCASE (CURATED 4-ALBUM EDITORIAL GRID) --- */
+.lf-collection-section {
+    background: var(--lf-ink);
+    color: var(--lf-ivory);
+    padding: 92px 36px;
+}
+.lf-collection-inner {
+    max-width: 1320px;
+    margin: 0 auto;
+}
+.lf-collection-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 44px;
+}
+.lf-collection-head h2 {
+    font-size: clamp(2.4rem, 4.4vw, 3.6rem);
+    color: var(--lf-ivory);
+    line-height: 1.05;
+    margin-top: 8px;
+}
+
+.lf-collection-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+    perspective: 1400px;
+}
+.lf-album-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(165deg, #1b1815 0%, #110f0d 100%);
+    border: 1px solid rgba(210, 180, 140, 0.28);
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--lf-ivory);
+    transform-style: preserve-3d;
+    transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translate3d(0, var(--ty, 0px), 0);
+    box-shadow: 0 22px 46px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(253, 252, 248, 0.08);
+    transition: border-color 0.35s ease, box-shadow 0.4s var(--lf-ease), transform 0.22s ease-out;
+    will-change: transform;
+}
+.lf-album-card::after {
+    content: '';
     position: absolute;
     inset: 0;
     border-radius: inherit;
     pointer-events: none;
-    z-index: 4;
     opacity: 0;
-    transition: opacity 0.4s ease;
-    background: radial-gradient(
-        circle 280px at var(--gx, 50%) var(--gy, 50%),
-        rgba(255, 255, 255, 0.22),
-        rgba(210, 180, 140, 0.08) 45%,
-        transparent 70%
-    );
+    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 35%), rgba(210, 180, 140, 0.22), transparent 58%);
+    transition: opacity 0.35s ease;
+    z-index: 4;
 }
-
-[data-tilt-3d]:hover .lf-glare {
+.lf-album-card:hover {
+    border-color: rgba(210, 180, 140, 0.78);
+    box-shadow: 0 34px 68px rgba(0, 0, 0, 0.68), 0 0 0 1px rgba(210, 180, 140, 0.25), inset 0 1px 0 rgba(253, 252, 248, 0.16);
+}
+.lf-album-card:hover::after {
     opacity: 1;
 }
-
-.service-card[data-tilt-3d],
-.testimonial-card[data-tilt-3d] {
-    transition: box-shadow 0.45s var(--lf-ease-cinema), border-color 0.4s ease;
-}
-
-.service-card[data-tilt-3d]:hover {
-    box-shadow: 0 22px 45px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(210, 180, 140, 0.45);
-}
-
-.testimonial-card[data-tilt-3d]:hover {
-    box-shadow: 0 18px 38px rgba(0, 0, 0, 0.08);
-    border-color: rgba(210, 180, 140, 0.5);
-}
-
-/* About image 3D frame */
-.about-img[data-tilt-3d] {
-    perspective: 1100px;
-}
-
-.about-img img {
-    transition: transform 0.6s var(--lf-ease-cinema), box-shadow 0.6s var(--lf-ease-cinema);
-}
-
-/* Gallery photo items: subtle 3D depth */
-.photo-item {
-    transform-style: preserve-3d;
-    will-change: transform;
-    cursor: zoom-in;
-}
-
-.photo-item:hover {
-    box-shadow: 0 16px 35px rgba(0, 0, 0, 0.18), 0 0 20px rgba(197, 160, 89, 0.16);
-}
-
-/* Video cards: consistent 3D elevation across all 4 service pages */
-.video-card {
+.lf-album-thumb {
     position: relative;
-    border-radius: 12px;
-    aspect-ratio: 16 / 9;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
-    transform-style: preserve-3d;
-    will-change: transform;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #0d0c0a;
+    transform: translateZ(14px);
 }
-
-.video-thumb {
-    width: 100%;
-    height: 100%;
-    position: relative;
-}
-
-.video-thumb img {
+.lf-album-thumb img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    object-position: center 22%;
+    transition: transform 0.75s var(--lf-ease);
+}
+.lf-album-card:hover .lf-album-thumb img { transform: scale(1.06); }
+.lf-album-meta {
+    position: relative;
+    z-index: 2;
+    padding: 22px 26px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 16px;
+    transform: translateZ(26px);
+}
+.lf-album-tag {
+    display: block;
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lf-champagne);
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+.lf-album-meta h3 { font-size: 1.7rem; color: var(--lf-ivory); margin-bottom: 4px; }
+.lf-album-meta p { font-size: 0.9rem; color: rgba(253, 252, 248, 0.75); margin: 0; }
+.lf-album-cta {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lf-champagne);
+    white-space: nowrap;
 }
 
-/* Hero Ken Burns subtle motion (when using still cinema frame) */
-@keyframes lfKenBurns {
-    0% { transform: scale(1) translate3d(0, 0, 0); }
-    50% { transform: scale(1.06) translate3d(-1%, -1%, 0); }
-    100% { transform: scale(1) translate3d(0, 0, 0); }
+/* --- 7. DEDICATED MOHIT & ALPHA PARENT STORY SECTION (WEDDING.HTML) --- */
+.lf-couple-story {
+    background: linear-gradient(180deg, var(--lf-parchment) 0%, var(--lf-ivory) 100%);
+    padding: 88px 5%;
+    border-top: 1px solid rgba(197, 160, 89, 0.35);
+    border-bottom: 1px solid rgba(197, 160, 89, 0.35);
+}
+.lf-couple-intro {
+    max-width: 1220px;
+    margin: 0 auto 44px;
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: 48px;
+}
+.lf-couple-cover {
+    border-radius: 4px;
+    overflow: hidden;
+    border: 1px solid rgba(197, 160, 89, 0.45);
+    box-shadow: 0 24px 50px rgba(26, 22, 16, 0.14);
+}
+.lf-couple-cover img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+}
+.lf-couple-heading .lf-script {
+    display: block;
+    font-size: clamp(2.1rem, 3.6vw, 3rem);
+    margin: 8px 0 4px;
+}
+.lf-couple-heading h2 {
+    font-size: clamp(2.6rem, 4.8vw, 4rem);
+    color: var(--lf-ink);
+    line-height: 1.02;
+    margin-bottom: 16px;
+}
+.lf-couple-heading p {
+    font-size: 0.98rem;
+    line-height: 1.75;
+    color: var(--lf-charcoal);
 }
 
-.lf-ken-burns {
-    animation: lfKenBurns 18s ease-in-out infinite;
-    will-change: transform;
+/* Top-level Mohit & Alpha Folder Panel inside Wedding.html Gallery */
+.lf-album-tab.is-folder {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-color: rgba(197, 160, 89, 0.78);
+    background: linear-gradient(135deg, #f8f1e6 0%, #efe2cf 100%);
+    color: var(--lf-ink);
+    border-radius: 999px;
+    padding: 10px 20px;
+}
+.lf-album-tab.is-folder.is-active {
+    background: var(--lf-ink);
+    color: var(--lf-ivory);
+    border-color: var(--lf-gold);
+    box-shadow: 0 10px 24px rgba(26, 22, 16, 0.22);
+}
+.lf-album-tab {
+    border-radius: 999px;
+    padding: 10px 20px;
+}
+.lf-couple-panel {
+    max-width: 1360px;
+    margin: 24px auto 0;
+    padding: 40px 36px 44px;
+    background: linear-gradient(180deg, var(--lf-parchment) 0%, #faf6ee 100%);
+    border: 1px solid rgba(197, 160, 89, 0.42);
+    border-radius: 10px;
+    box-shadow: 0 24px 54px rgba(26, 22, 16, 0.08);
+    animation: lfPanelReveal 0.42s var(--lf-ease);
+}
+.lf-couple-panel[hidden] {
+    display: none !important;
+}
+@keyframes lfPanelReveal {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
 }
 
-/* --- 10. UNIFIED LIGHTBOX WITH PREV / NEXT / CLOSE CONTROLS --- */
+.lf-story-video-card {
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    background: #100e0c;
+    border: 1px solid rgba(197, 160, 89, 0.55);
+    box-shadow: 0 24px 52px rgba(26, 22, 16, 0.18);
+    aspect-ratio: 16 / 9;
+}
+.lf-story-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    background: #0d0b09;
+}
+.lf-story-video-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+}
+.lf-sound-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: var(--lf-ink);
+    color: var(--lf-ivory);
+    border: 1px solid rgba(197, 160, 89, 0.65);
+    font-family: var(--lf-font-body);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+.lf-sound-pill:hover {
+    background: var(--lf-gold);
+    color: #14110d;
+    transform: translateY(-1px);
+}
+.lf-story-video-note {
+    font-size: 0.76rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--lf-charcoal);
+    font-weight: 600;
+}
+
+
+/* --- 8. ALBUM TABS, BANNERS, GALLERY ITEMS & LIGHTBOX --- */
+.lf-album-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    max-width: 1120px;
+    margin: 0 auto 30px;
+    padding: 0 12px;
+}
+.lf-album-tab {
+    background: var(--lf-ivory);
+    border: 1px solid rgba(197, 160, 89, 0.5);
+    color: var(--lf-charcoal);
+    font-family: var(--lf-font-body);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 10px 18px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+.lf-album-tab:hover { border-color: var(--lf-gold); color: var(--lf-ink); }
+.lf-album-tab.is-active {
+    background: var(--lf-ink);
+    color: var(--lf-ivory);
+    border-color: var(--lf-ink);
+}
+.lf-album-count { opacity: 0.7; margin-left: 6px; font-weight: 500; }
+
+.lf-album-banner {
+    max-width: 1220px;
+    margin: 0 auto 28px;
+    padding: 18px 24px;
+    background: var(--lf-parchment);
+    border-left: 3px solid var(--lf-gold);
+    border-radius: 3px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.lf-album-banner h3 { font-size: clamp(1.45rem, 2.6vw, 2.1rem); color: var(--lf-ink); margin: 0; }
+.lf-album-banner-meta {
+    font-size: 0.74rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--lf-charcoal);
+    font-weight: 700;
+}
+
+.lf-load-more-wrap { text-align: center; margin-top: 36px; }
+.lf-load-more-btn {
+    background: var(--lf-ink);
+    color: var(--lf-ivory);
+    border: 1px solid var(--lf-gold);
+    padding: 13px 30px;
+    font-family: var(--lf-font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease;
+}
+.lf-load-more-btn:hover { background: var(--lf-gold); color: var(--lf-ink); }
+
+.photo-item {
+    cursor: zoom-in;
+    border-radius: 4px;
+    overflow: hidden;
+    background: var(--lf-parchment);
+    transition: box-shadow 0.3s ease;
+}
+.photo-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+    transition: transform 0.55s var(--lf-ease);
+}
+.photo-item:hover img { transform: scale(1.03); }
+.photo-item:hover { box-shadow: 0 16px 34px rgba(0, 0, 0, 0.15); }
+
+.video-card {
+    position: relative;
+    border-radius: 6px;
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    overflow: hidden;
+}
+.video-thumb { width: 100%; height: 100%; position: relative; }
+.video-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Unified Accessible Lightbox */
 #lightbox {
     position: fixed;
     inset: 0;
-    background: rgba(5, 5, 5, 0.94);
+    background: rgba(8, 7, 6, 0.95);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     display: none;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
-    z-index: 5000;
-    padding: 24px;
+    z-index: 9500;
+    padding: 28px 24px 56px;
 }
-
 #lightImg {
     max-width: 88vw;
-    max-height: 82vh;
+    max-height: 78vh;
     object-fit: contain;
-    border-radius: 8px;
-    border: 2px solid #c5a059;
-    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+    border-radius: 4px;
+    border: 1px solid rgba(210, 180, 140, 0.55);
+    box-shadow: 0 28px 65px rgba(0, 0, 0, 0.85);
+    transition: opacity 0.2s ease;
 }
-
+.lf-lb-meta {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 9506;
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 8px 18px;
+    background: rgba(16, 14, 12, 0.86);
+    border: 1px solid rgba(210, 180, 140, 0.4);
+    border-radius: 999px;
+    color: var(--lf-ivory);
+    font-size: 0.74rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
 .lf-lb-btn {
     position: fixed;
     top: 50%;
@@ -409,24 +1043,18 @@ html, body {
     height: 48px;
     border-radius: 50%;
     border: 1px solid rgba(197, 160, 89, 0.65);
-    background: rgba(10, 10, 10, 0.72);
+    background: rgba(12, 10, 8, 0.8);
     color: #fff;
-    font-size: 18px;
+    font-size: 17px;
     display: flex !important;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 5005;
-    transition: background 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
+    z-index: 9505;
 }
-.lf-lb-btn:hover {
-    background: #c5a059;
-    border-color: #c5a059;
-    color: #0a0a0a;
-}
+.lf-lb-btn:hover, .lf-lb-btn:focus-visible { background: var(--lf-gold); color: #0a0a0a; }
 #prevBtn.lf-lb-btn { left: 24px; }
 #nextBtn.lf-lb-btn { right: 24px; }
-
 .lf-lb-close {
     position: fixed;
     top: 22px;
@@ -435,110 +1063,439 @@ html, body {
     height: 44px;
     border-radius: 50%;
     border: 1px solid rgba(255, 255, 255, 0.35);
-    background: rgba(10, 10, 10, 0.72);
+    background: rgba(12, 10, 8, 0.8);
     color: #fff;
     font-size: 22px;
     display: flex !important;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    z-index: 5006;
-    transition: background 0.25s ease, border-color 0.25s ease;
+    z-index: 9506;
 }
-.lf-lb-close:hover {
-    background: #c5a059;
-    border-color: #c5a059;
-    color: #0a0a0a;
+.lf-lb-close:hover, .lf-lb-close:focus-visible { background: var(--lf-gold); color: #0a0a0a; }
+
+/* Subtle heading reveal — content stays visible by default if JS fails */
+.lf-reveal-ready [data-reveal] {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.65s var(--lf-ease), transform 0.65s var(--lf-ease);
+}
+.lf-reveal-ready [data-reveal].is-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+    outline: 2px solid var(--lf-gold);
+    outline-offset: 2px;
 }
 
 /* ==========================================================================
-   COMPREHENSIVE RESPONSIVE MEDIA QUERIES (320px to 1920px+)
+   RESPONSIVE DESIGN (320px to 1920px+)
    ========================================================================== */
-
-@media (min-width: 1920px) {
-    .hero-container { max-width: 1640px; }
-    .about, .contact-details-section { max-width: 1320px; }
-    .service-grid { max-width: 1360px; }
+@media (max-width: 1120px) {
+    .lf-service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lf-about { gap: 44px; }
+    .lf-couple-intro { grid-template-columns: 1fr; gap: 30px; }
 }
 
-@media (max-width: 1440px) {
-    .hero-container { width: 92%; }
-}
-
-@media (max-width: 1366px) {
-    .hero-text h1 { font-size: clamp(3.2rem, 5.5vw, 5.5rem); }
-    .video-card-3d { max-width: 620px; }
-}
-
-@media (max-width: 1024px) {
-    .navbar { padding: 10px 24px; }
-    .nav-links { gap: 20px; }
-    .video-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+@media (max-width: 900px) {
+    .lf-hero { height: auto; min-height: 76svh; }
+    .lf-hero-inner { flex: 1 1 auto; padding: 64px 22px 28px; justify-content: flex-end; }
+    .lf-hero-bottom { flex-direction: column; align-items: stretch; gap: 16px; }
+    .lf-hero-controls {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 6px;
+        padding: 6px;
+        border-radius: 18px;
+        overflow: visible;
+    }
+    .lf-hero-dot {
+        width: 100%;
+        text-align: center;
+        justify-content: center;
+        padding: 9px 10px;
+        font-size: 0.65rem;
+    }
+    .lf-about { grid-template-columns: 1fr; margin: 64px auto; padding: 0 22px; gap: 34px; }
+    .lf-collection-grid { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 768px) {
-    .navbar { padding: 12px 20px; }
-    .logo-image { height: 48px; }
-    .section-title { font-size: 2.3rem; margin-bottom: 35px; }
-    .floating-btns { bottom: 16px; right: 16px; }
-    .float-btn { width: 44px; height: 44px; font-size: 1.25rem; }
+    .lf-services { padding: 64px 20px; }
+    .lf-collection-section { padding: 64px 20px; }
+    .lf-exhibition-section { padding: 60px 0 64px; }
+    .lf-exhibition-header, .lf-exhibition-bar { padding: 0 20px; }
+    .lf-webgl-stage { height: 340px; }
     .lf-lb-btn { width: 40px; height: 40px; font-size: 15px; }
     #prevBtn.lf-lb-btn { left: 10px; }
     #nextBtn.lf-lb-btn { right: 10px; }
-    .lf-cursor-preview { display: none !important; }
 }
 
-@media (max-width: 430px) {
-    .hero-text h1 { font-size: 2.85rem; }
-    .hero-text p { font-size: 0.95rem; letter-spacing: 1.5px; }
-    .gallery { padding: 64px 4%; }
-    .video-grid { padding: 40px 4%; gap: 20px; grid-template-columns: 1fr; }
-    .services-section { padding: 60px 16px; }
-    .testimonial-section { padding: 60px 16px; }
-    .testimonial-card { padding: 26px 18px; }
-    .contact-details-section { padding: 56px 16px; }
-    .contact-flex { padding: 20px 16px; gap: 24px; }
+@media (max-width: 600px) {
+    body:not(.home-page) .hero { height: auto; min-height: 92svh; padding: 92px 0 48px; }
+    .hero-container { width: 92%; gap: 26px; }
+    .video-card-3d { width: 100%; max-width: 100%; }
+    .lf-ticker-item { font-size: 0.9rem; letter-spacing: 0.1em; }
+    .lf-ticker-wrap { padding: 13px 0; }
 }
 
-@media (max-width: 390px) {
-    .hero-text h1 { font-size: 2.55rem; }
-    .section-title { font-size: 2rem; }
-    .book-now-btn { padding: 10px 18px; font-size: 11px; }
-    .back-btn { padding: 8px 16px; font-size: 11px; }
+@media (max-width: 520px) {
+    .lf-service-grid { grid-template-columns: 1fr; }
+    .lf-hero-inner { padding: 72px 18px 28px; }
+    .lf-hero-actions { width: 100%; }
+    .lf-btn-primary, .lf-btn-ghost { width: 100%; justify-content: center; }
+    .lf-album-meta { flex-direction: column; align-items: flex-start; }
+    .back-nav { top: 14px; left: 12px; }
+    .back-btn { padding: 8px 14px; font-size: 11px; }
+    .book-now-btn { top: 14px; right: 12px; padding: 9px 16px; font-size: 11px; }
 }
 
-@media (max-width: 360px) {
-    .hero-text h1 { font-size: 2.2rem; }
-    .hero-text p { font-size: 0.85rem; }
-    .service-grid { grid-template-columns: 1fr; }
-    .contact-book-btn { padding: 14px 16px; font-size: 0.75rem; letter-spacing: 1px; }
-    .book-now-btn { top: 14px; right: 14px; padding: 8px 14px; font-size: 10px; }
-    .back-nav { top: 14px; left: 14px; }
-    .back-btn { padding: 7px 14px; font-size: 10px; }
-}
-
-/* Touch devices: disable hover glare, trail, and cursor preview */
-@media (hover: none) {
-    .lf-glare,
-    .lf-cursor-preview,
-    .lf-trail-img { display: none !important; }
-}
-
-/* Reduced Motion Accessibility */
 @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
     }
-    .lf-webgl-canvas,
-    .lf-loader,
-    .lf-cursor-preview,
-    .lf-trail-img { display: none !important; }
-    .lf-ken-burns,
-    .lf-ticker-track { animation: none !important; }
-    .ln > span { transform: none !important; }
-    [data-reveal] { opacity: 1 !important; transform: none !important; }
-    [data-scrub] .w { opacity: 1 !important; }
+    .lf-ticker-track {
+        animation: none !important;
+        flex-wrap: wrap;
+        justify-content: center;
+        width: 100%;
+        gap: 16px 28px;
+    }
+    .lf-reveal-ready [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
+
+
+/* ==========================================================================
+   UNIFIED SITE-WIDE 3D BUTTON SYSTEM & TEASER SELECTOR
+   Every button across all pages shares the same tactile 3D pill depth.
+   ========================================================================== */
+.lf-btn-primary,
+.lf-btn-ghost,
+.lf-hero-dot,
+.lf-exh-btn,
+.lf-album-tab,
+.lf-load-more-btn,
+.lf-sound-pill,
+.lf-teaser-btn,
+.back-btn,
+.book-now-btn,
+.contact-book-btn,
+.lux-back-btn,
+.lux-submit-btn {
+    border-radius: 999px !important;
+    transform-style: preserve-3d;
+    transition: transform 0.22s var(--lf-ease), box-shadow 0.24s var(--lf-ease), background 0.25s ease, color 0.25s ease, border-color 0.25s ease !important;
+}
+
+/* Primary / Gold 3D Elevated Buttons */
+.lf-btn-primary,
+.book-now-btn,
+.lf-hero-dot.is-active,
+.lf-teaser-btn.is-active {
+    box-shadow:
+        0 4px 0 rgba(120, 92, 46, 0.72),
+        0 10px 22px rgba(14, 11, 8, 0.34),
+        inset 0 1px 0 rgba(255, 255, 255, 0.5) !important;
+}
+.lf-btn-primary:hover,
+.book-now-btn:hover,
+.lf-teaser-btn.is-active:hover {
+    transform: translateY(-2px) !important;
+    box-shadow:
+        0 6px 0 rgba(120, 92, 46, 0.78),
+        0 16px 30px rgba(14, 11, 8, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.6) !important;
+}
+.lf-btn-primary:active,
+.book-now-btn:active,
+.lf-hero-dot.is-active:active,
+.lf-teaser-btn.is-active:active {
+    transform: translateY(2px) !important;
+    box-shadow:
+        0 1px 0 rgba(120, 92, 46, 0.75),
+        0 4px 10px rgba(14, 11, 8, 0.3) !important;
+}
+
+/* Dark / Ivory / Glass 3D Elevated Buttons */
+.lf-btn-ghost,
+.lf-exh-btn,
+.lf-album-tab,
+.lf-load-more-btn,
+.lf-sound-pill,
+.lf-teaser-btn,
+.back-btn,
+.contact-book-btn,
+.lux-back-btn,
+.lux-submit-btn {
+    box-shadow:
+        0 4px 0 rgba(26, 22, 16, 0.28),
+        0 10px 20px rgba(16, 13, 10, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+}
+.lf-btn-ghost:hover,
+.lf-exh-btn:hover,
+.lf-album-tab:hover,
+.lf-load-more-btn:hover,
+.lf-sound-pill:hover,
+.lf-teaser-btn:hover,
+.back-btn:hover,
+.contact-book-btn:hover,
+.lux-back-btn:hover,
+.lux-submit-btn:hover {
+    transform: translateY(-2px) !important;
+    box-shadow:
+        0 6px 0 rgba(26, 22, 16, 0.34),
+        0 14px 28px rgba(16, 13, 10, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.34) !important;
+}
+.lf-btn-ghost:active,
+.lf-exh-btn:active,
+.lf-album-tab:active,
+.lf-load-more-btn:active,
+.lf-sound-pill:active,
+.lf-teaser-btn:active,
+.back-btn:active,
+.contact-book-btn:active,
+.lux-back-btn:active,
+.lux-submit-btn:active {
+    transform: translateY(2px) !important;
+    box-shadow:
+        0 1px 0 rgba(26, 22, 16, 0.3),
+        0 4px 10px rgba(16, 13, 10, 0.16) !important;
+}
+
+/* Pre-Wedding Hero 3-Teaser Selector Bar (Below 3D Video Card) */
+.hero-video-stack {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 18px;
+    width: 100%;
+    max-width: 620px;
+}
+.lf-teaser-switcher {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 6px 8px;
+    background: rgba(14, 12, 10, 0.56);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(210, 180, 140, 0.38);
+    border-radius: 999px;
+}
+.lf-teaser-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 64px;
+    padding: 9px 18px;
+    background: rgba(253, 252, 248, 0.08);
+    border: 1px solid rgba(210, 180, 140, 0.35);
+    color: var(--lf-ivory);
+    font-family: var(--lf-font-body);
+    font-size: 0.74rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    cursor: pointer;
+}
+.lf-teaser-btn.is-active {
+    background: linear-gradient(135deg, #dcc19c 0%, #c8a675 100%);
+    color: #14110d;
+    border-color: rgba(242, 224, 196, 0.72);
+}
+
+@media (max-width: 520px) {
+    .lf-teaser-switcher { width: 100%; max-width: 300px; justify-content: space-between; }
+    .lf-teaser-btn { flex: 1; min-width: 0; padding: 8px 12px; font-size: 0.7rem; }
+    .lf-album-tabs { gap: 8px; }
+    .lf-album-tab { font-size: 0.68rem; padding: 9px 14px; }
+    .floating-btns { bottom: 16px; right: 14px; }
+    .float-btn { width: 42px; height: 42px; font-size: 1.15rem; }
+}
+
+
+/* 4-Teaser Video Thumbnail Switcher (Prewedding.html) */
+.lf-teaser-thumbs {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    width: 100%;
+    padding: 8px;
+    background: rgba(14, 12, 10, 0.58);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(210, 180, 140, 0.35);
+    border-radius: 14px;
+}
+.lf-teaser-thumb {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    padding: 0;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 2px solid rgba(210, 180, 140, 0.28);
+    background: #0d0b09;
+    cursor: pointer;
+    box-shadow: 0 4px 0 rgba(16, 13, 10, 0.55), 0 8px 18px rgba(0, 0, 0, 0.35);
+    transition: transform 0.22s var(--lf-ease), border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.lf-teaser-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: brightness(0.76);
+    transition: transform 0.4s var(--lf-ease), filter 0.25s ease;
+}
+.lf-teaser-thumb:hover {
+    transform: translateY(-2px);
+    border-color: rgba(210, 180, 140, 0.85);
+}
+.lf-teaser-thumb:hover img,
+.lf-teaser-thumb.is-active img {
+    filter: brightness(1);
+    transform: scale(1.05);
+}
+.lf-teaser-thumb.is-active {
+    border-color: #dcc19c;
+    box-shadow: 0 4px 0 rgba(138, 106, 52, 0.8), 0 0 0 2px rgba(210, 180, 140, 0.35), 0 12px 24px rgba(0, 0, 0, 0.45);
+}
+.lf-teaser-thumb:active {
+    transform: translateY(2px);
+}
+.lf-teaser-badge {
+    position: absolute;
+    left: 6px;
+    bottom: 6px;
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(14, 12, 10, 0.78);
+    color: var(--lf-ivory);
+    font-family: var(--lf-font-body);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    pointer-events: none;
+}
+.lf-teaser-thumb.is-active .lf-teaser-badge {
+    background: #dcc19c;
+    color: #14110d;
+}
+@media (max-width: 520px) {
+    .lf-teaser-thumbs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+}
+
+
+/* ==========================================================================
+   WARM IVORY & PARCHMENT THEME FOR CINEMATIC REELS, FOOTERS & SOCIAL LOGOS
+   Matches Lunaro Films' client-approved palette across every subpage.
+   ========================================================================== */
+.films-section {
+    background: linear-gradient(180deg, var(--lf-parchment) 0%, #ede0ce 100%) !important;
+    color: var(--lf-ink) !important;
+    border-top: 1px solid rgba(210, 180, 140, 0.5);
+    border-bottom: 1px solid rgba(210, 180, 140, 0.5);
+}
+.films-section .lf-eyebrow {
+    color: var(--lf-gold-deep) !important;
+}
+.films-section h2 {
+    color: var(--lf-ink) !important;
+}
+.films-section .video-card {
+    background: var(--lf-ivory);
+    border: 1px solid rgba(210, 180, 140, 0.65);
+    border-radius: 10px;
+    box-shadow: 0 18px 40px rgba(26, 22, 16, 0.14);
+    transition: transform 0.32s var(--lf-ease), box-shadow 0.32s var(--lf-ease), border-color 0.3s ease;
+}
+.films-section .video-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--lf-gold);
+    box-shadow: 0 26px 52px rgba(26, 22, 16, 0.22);
+}
+.films-section .video-thumb i {
+    color: rgba(253, 252, 248, 0.96);
+    text-shadow: 0 6px 20px rgba(26, 22, 16, 0.5);
+}
+
+/* Subpage Footer matching Home Page Ivory Palette */
+body:not(.home-page) footer {
+    background: var(--lf-ivory) !important;
+    color: var(--lf-charcoal) !important;
+    border-top: 1px solid rgba(210, 180, 140, 0.42) !important;
+}
+body:not(.home-page) .footer-logo {
+    color: var(--lf-ink) !important;
+}
+.footer-socials {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    margin: 20px 0 !important;
+}
+.footer-social-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff !important;
+    font-size: 1.2rem !important;
+    text-decoration: none;
+    box-shadow: 0 4px 0 rgba(26, 22, 16, 0.22), 0 10px 20px rgba(26, 22, 16, 0.16);
+    transition: transform 0.25s var(--lf-ease), box-shadow 0.25s var(--lf-ease);
+}
+.footer-social-btn:hover {
+    transform: translateY(-3px) scale(1.06);
+    box-shadow: 0 6px 0 rgba(26, 22, 16, 0.24), 0 14px 26px rgba(26, 22, 16, 0.22);
+}
+.footer-social-btn.wa-social {
+    background: #25D366;
+}
+.footer-social-btn.ig-social {
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+/* Shared Floating WhatsApp & Instagram Buttons across all pages */
+.floating-btns {
+    position: fixed;
+    bottom: 24px;
+    right: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    z-index: 900;
+}
+.float-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 1.3rem;
+    text-decoration: none;
+    box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22), 0 10px 22px rgba(0, 0, 0, 0.24);
+    transition: transform 0.25s var(--lf-ease), box-shadow 0.25s var(--lf-ease);
+}
+.float-btn:hover {
+    transform: translateY(-3px) scale(1.06);
+}
+.wa-btn { background: #25D366; }
+.ig-btn { background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%); }

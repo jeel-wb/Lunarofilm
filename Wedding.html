@@ -1,449 +1,166 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lunaro Films | Cinematic Weddings</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Lunaro Films — Royal Wedding Photography Exhibitions &amp; Cinematic Wedding Films in Ahmedabad">
+    <title>Lunaro Films | Cinematic Weddings</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="assets/lunaro_exact_icon.png">
+    <link rel="stylesheet" href="assets/Stylesheet/cinematic-3d.css">
+    <style>
+        :root {
+            --gold: #c5a059;
+            --dark: #1a1a1a;
+            --light: #fdfaf5;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { background: var(--light); color: var(--dark); font-family: var(--lf-font-body); }
 
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,700&family=Montserrat:wght@200;400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"/>
-<link rel="icon" type="image/png" href="assets/lunaro_exact_icon.png">
-    <link rel="apple-touch-icon" href="assets/lunaro_exact_icon.png">
-<link rel="stylesheet" href="assets/Stylesheet/cinematic-3d.css">
-<style>
-:root {
-    --gold: #c5a059; 
-    --dark: #1a1a1a;
-    --light: #fdfaf5;
-    --shadow: rgba(0, 0, 0, 0.1);
-}
+        .back-nav { position: fixed; top: 24px; left: 28px; z-index: 1000; }
+        .back-btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 10px 22px; background: rgba(253, 250, 245, 0.92); color: var(--dark);
+            text-decoration: none; border-radius: 999px; font-size: 12px; font-weight: 700;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            border: 1px solid rgba(197, 160, 89, 0.55); backdrop-filter: blur(10px);
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+        .back-btn:hover { background: var(--dark); color: var(--light); }
 
-/* RESET */
-*{margin:0;padding:0;box-sizing:border-box;}
-html { scroll-behavior: smooth; }
-body{font-family:'Montserrat',sans-serif;background:var(--light);overflow-x:hidden; color: var(--dark);}
+        .book-now-btn {
+            position: fixed; top: 24px; right: 28px; z-index: 1000;
+            padding: 11px 24px; background: var(--gold); color: #12100d;
+            text-decoration: none; border-radius: 999px; font-size: 12px; font-weight: 700;
+            letter-spacing: 0.18em; text-transform: uppercase;
+            box-shadow: 0 8px 24px rgba(197, 160, 89, 0.35);
+            transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+        }
+        .book-now-btn:hover { background: var(--dark); color: var(--light); transform: translateY(-2px); }
 
-/* NAVIGATION */
-.back-nav{position:fixed;top:20px;left:20px;z-index:999;}
-.back-btn{
-    background:rgba(255, 255, 255, 0.9);
-    border:1px solid var(--gold);
-    padding:10px 25px;
-    border-radius:50px;
-    text-decoration:none;
-    color:var(--gold);
-    font-size:12px;
-    font-weight: bold;
-    transition: 0.4s;
-    display: inline-block;
-}
-.back-btn:hover { background: var(--gold); color: #fff; transform: translateX(-5px); }
+        .hero {
+            position: relative; height: 100vh; min-height: 620px; width: 100%;
+            overflow: hidden; display: flex; align-items: center; justify-content: center;
+            background: #0d0b09; perspective: 1400px;
+        }
+        .hero-bg-video {
+            position: absolute; inset: 0; width: 100%; height: 100%;
+            object-fit: cover; filter: blur(10px) brightness(0.45); transform: scale(1.08);
+        }
+        .hero-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(120deg, rgba(16, 13, 10, 0.72) 0%, rgba(16, 13, 10, 0.32) 55%, rgba(16, 13, 10, 0.65) 100%);
+        }
+        .hero-container {
+            position: relative; z-index: 4; width: 88%; max-width: 1320px;
+            display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+            align-items: center; gap: 48px; transform-style: preserve-3d;
+        }
+        .hero-text { color: #fdfcf8; }
+        .hero-text .lf-script-light {
+            display: block; font-size: clamp(2.1rem, 4vw, 3.3rem); margin-bottom: 6px;
+        }
+        .hero-text h1 {
+            font-size: clamp(3.2rem, 6.2vw, 5.8rem); font-weight: 500; line-height: 0.98;
+            color: #fdfcf8; margin-bottom: 14px;
+        }
+        .hero-text p {
+            font-size: 0.92rem; letter-spacing: 0.28em; text-transform: uppercase;
+            color: #d2b48c; font-weight: 600;
+        }
 
-.book-now-btn{
-    position:fixed;
-    top:20px;
-    right:20px;
-    background:var(--gold);
-    color:#fff;
-    padding:12px 30px;
-    border-radius:50px;
-    text-decoration:none;
-    font-weight: 600;
-    z-index: 999;
-    box-shadow: 0 10px 20px rgba(184, 154, 103, 0.3);
-    transition: 0.3s;
-}
-.book-now-btn:hover { transform: scale(1.05); background: var(--dark); }
+        .hero-video-section { display: flex; justify-content: center; perspective: 1200px; }
+        .video-card-3d {
+            position: relative; width: 100%; max-width: 620px; aspect-ratio: 16 / 9;
+            border-radius: 8px; overflow: hidden; cursor: pointer;
+            transform: rotateY(-12deg) rotateX(4deg);
+            box-shadow: 0 32px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(210, 180, 140, 0.45);
+            transform-style: preserve-3d;
+        }
+        .floating-video { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .play-pause-indicator {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            width: 62px; height: 62px; border-radius: 50%;
+            background: rgba(16, 13, 10, 0.72); border: 1px solid rgba(210, 180, 140, 0.7);
+            color: #fdfcf8; display: flex; align-items: center; justify-content: center;
+            font-size: 1.25rem; opacity: 0; transition: opacity 0.3s ease, transform 0.3s ease;
+            pointer-events: none;
+        }
+        .video-card-3d.paused .play-pause-indicator,
+        .video-card-3d:hover .play-pause-indicator { opacity: 1; }
 
- 
+        .gallery { padding: 88px 5%; background: var(--light); }
+        .gallery-head { text-align: center; max-width: 720px; margin: 0 auto 32px; }
+        .gallery-head h2 {
+            font-size: clamp(2.4rem, 4.6vw, 3.6rem); color: var(--dark); margin: 8px 0 10px;
+        }
+        .gallery-head p { color: #5b554e; font-size: 0.96rem; }
 
-/* ========================================= */
-/* 🔥 REDESIGNED HERO SECTION (WEDDING) 🔥 */
-/* ========================================= */
+        .masonry {
+            columns: 3 300px; column-gap: 20px; max-width: 1360px; margin: 0 auto;
+        }
+        .masonry .photo-item { break-inside: avoid; margin-bottom: 20px; }
 
-.hero {
-    position: relative;
-    height: 100vh;
-    min-height: 600px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
-    background: #050505;
-}
+        .films-section { background: var(--dark); color: #fff; padding: 84px 5%; }
+        .films-section h2 {
+            text-align: center; color: var(--gold); font-size: clamp(2.3rem, 4.2vw, 3.4rem);
+            margin-bottom: 12px;
+        }
+        .video-grid {
+            max-width: 1240px; margin: 40px auto 0;
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;
+        }
+        .video-thumb i {
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+            font-size: 3.4rem; color: rgba(253, 252, 248, 0.92);
+            text-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); transition: transform 0.3s ease, color 0.3s ease;
+        }
+        .video-card:hover .video-thumb i { transform: translate(-50%, -50%) scale(1.12); color: var(--gold); }
 
-/* Blurred Cinematic Background Video */
-.hero-bg-video {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 100vw;
-    height: 100vh;
-    object-fit: cover;
-    transform: translate(-50%, -50%) scale(1.1);
-    filter: blur(12px) brightness(0.3) contrast(1.1);
-    z-index: 0;
-    pointer-events: none;
-    will-change: transform, filter;
-}
+        footer {
+            background: #12100e; color: #f2e8dc; text-align: center; padding: 54px 20px;
+            border-top: 1px solid rgba(210, 180, 140, 0.2);
+        }
+        .footer-logo { font-size: 2rem; color: var(--gold); margin-bottom: 10px; }
+        .footer-socials { margin: 18px 0; }
+        .footer-socials a { color: #fdfcf8; font-size: 1.45rem; }
 
-.hero-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgba(5,5,5,0.9) 0%, rgba(5,5,5,0.4) 100%);
-    z-index: 1;
-}
-
-.hero-container {
-    position: relative;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 90%;
-    max-width: 1400px;
-    gap: 40px;
-    padding-top: 40px;
-}
-
-/* Typography & Layout matches Group 1.png */
-.hero-text {
-    flex: 1;
-    text-align: left;
-    padding-left: 2%;
-    animation: fadeUp 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
-    opacity: 0;
-    transform: translateY(30px);
-}
-
-@keyframes fadeUp {
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.hero-text h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3.5rem, 6vw, 6.5rem);
-    color: #fff;
-    line-height: 1.1;
-    margin-bottom: 10px;
-    font-weight: 400; /* Regular weight for elegant feel */
-    text-shadow: 2px 5px 20px rgba(0,0,0,0.8);
-    letter-spacing: 1px;
-}
-
-.hero-text p {
-    color: #eaeaea;
-    font-family: 'Montserrat', sans-serif;
-    font-size: clamp(1rem, 1.5vw, 1.4rem);
-    letter-spacing: 2px;
-    font-weight: 200;
-    margin-left: 5px;
-}
-
-/* 3D Floating Cinematic Card */
-.hero-video-section {
-    flex: 1.2;
-    display: flex;
-    justify-content: flex-end;
-    perspective: 1200px;
-    animation: fadeLeft 1.2s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s forwards;
-    opacity: 0;
-    transform: translateX(40px);
-}
-
-@keyframes fadeLeft {
-    to { opacity: 1; transform: translateX(0); }
-}
-
-.video-card-3d {
-    position: relative;
-    width: 100%;
-    max-width: 700px;
-    aspect-ratio: 16 / 9;
-    border-radius: 16px;
-    transform-style: preserve-3d;
-    /* Angle matches reference image */
-    transform: rotateY(-12deg) rotateX(4deg) translateZ(0);
-    box-shadow: 
-        -20px 30px 50px rgba(0,0,0,0.8),
-        0 0 0 1px rgba(255, 255, 255, 0.05) inset;
-    cursor: pointer;
-    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.6s ease;
-    background: #000;
-    will-change: transform;
-}
-
-.video-card-3d::before {
-    content: '';
-    position: absolute;
-    inset: -2px;
-    border-radius: 18px;
-    background: linear-gradient(135deg, rgba(255,255,255,0.3) 0%, rgba(255,255,255,0) 40%, rgba(197, 160, 89, 0.5) 100%);
-    z-index: -1;
-    transform: translateZ(-1px);
-}
-
-.video-card-3d:hover {
-    transform: rotateY(-4deg) rotateX(2deg) translateY(-10px) translateZ(30px);
-    box-shadow: 
-        -10px 40px 70px rgba(0,0,0,0.9),
-        0 0 40px rgba(197, 160, 89, 0.25);
-}
-
-.floating-video {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    border-radius: 16px;
-    display: block;
-    pointer-events: none; /* Pointer events handled by the wrapper */
-    opacity: 0.95;
-}
-
-.video-glass-border {
-    position: absolute;
-    inset: 0;
-    border-radius: 16px;
-    border: 1px solid rgba(255,255,255,0.15);
-    background: linear-gradient(135deg, rgba(255,255,255,0.08) 0%, rgba(0,0,0,0) 100%);
-    pointer-events: none;
-    z-index: 2;
-}
-
-/* Continuous Floating Animation */
-@keyframes float3D {
-    0% { transform: rotateY(-12deg) rotateX(4deg) translateY(0px); }
-    50% { transform: rotateY(-10deg) rotateX(6deg) translateY(-12px); }
-    100% { transform: rotateY(-12deg) rotateX(4deg) translateY(0px); }
-}
-
-.floating-active {
-    animation: float3D 6s ease-in-out infinite;
-}
-
-.video-card-3d:hover.floating-active {
-    animation-play-state: paused; /* Allows hover transition to take over smoothly */
-}
-
-/* Custom Play/Pause Indicator */
-.play-pause-indicator {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%) scale(0.8);
-    width: 70px;
-    height: 70px;
-    background: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(8px);
-    border: 1px solid rgba(197, 160, 89, 0.4);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #fff;
-    font-size: 24px;
-    z-index: 5;
-    opacity: 0;
-    transition: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
-    pointer-events: none;
-}
-
-.video-card-3d.paused .play-pause-indicator {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
-    background: rgba(0, 0, 0, 0.8);
-    border-color: var(--gold);
-}
-
-/* ========================================= */
-/* END OF REDESIGNED HERO CSS */
-/* ========================================= */
-
-/* GALLERY */
-.gallery { padding: 100px 5%; background-color: var(--light); }
-.masonry { column-count: 4; column-gap: 15px; }
-.photo-item {
-    margin-bottom: 15px;
-    position: relative;
-    overflow: hidden;
-    border-radius: 8px;
-    transition: transform 0.4s ease;
-}
-.photo-item img {
-    width: 100%; display: block;
-    transition: 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-}
-.photo-item:hover img { transform: scale(1.08); }
-.photo-item::after {
-    content: "LUNARO WEDDINGS";
-    position: absolute; bottom: 15px; right: 15px;
-    color: rgba(255, 255, 255, 0.8); font-size: 10px;
-    letter-spacing: 2px; opacity: 0; transition: 0.4s;
-}
-.photo-item:hover::after { opacity: 1; }
-
-/* VIDEO GRID */
-.video-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 30px;
-    padding: 80px 5%;
-    background: #000;
-}
-
-.video-card {
-    position: relative;
-    background: #111;
-    overflow: hidden;
-    border-radius: 12px;
-    cursor: pointer;
-    aspect-ratio: 16 / 9;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    transition: transform 0.5s cubic-bezier(0.2, 1, 0.3, 1);
-}
-
-.video-card:hover { transform: translateY(-10px); }
-.video-thumb { width: 100%; height: 100%; }
-.video-thumb img {
-    width: 100%; height: 100%; object-fit: cover; opacity: 0.6;
-    transition: 0.8s scale, 0.5s opacity;
-}
-.video-card:hover .video-thumb img { opacity: 0.3; scale: 1.1; }
-.video-thumb i {
-    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    color: #fff; font-size: 50px; z-index: 2; opacity: 0.8;
-    transition: 0.3s; text-shadow: 0 0 20px rgba(197, 160, 89, 0.5);
-}
-.video-card:hover i { opacity: 1; scale: 1.2; color: var(--gold); }
-.video-card::after {
-    content: "WATCH FILM"; position: absolute; bottom: 20px; left: 20px;
-    color: #fff; font-size: 10px; letter-spacing: 3px; font-weight: 600;
-    opacity: 0; transform: translateY(10px); transition: 0.4s;
-}
-.video-card:hover::after { opacity: 1; transform: translateY(0); }
-
-/* FOOTER */
-footer { background: #000; color: #fff; padding: 60px 5%; text-align: center; }
-.footer-logo { font-family: 'Playfair Display'; color: var(--gold); font-size: 2rem; margin-bottom: 20px; }
-.footer-socials { margin: 20px 0; }
-.footer-socials i { margin: 0 15px; font-size: 20px; cursor: pointer; transition: 0.3s; }
-.footer-socials i:hover { color: var(--gold); }
-
-/* ALL RESPONSIVE QUERIES (320px to 1920px) */
-@media (min-width: 1440px) {
-    .hero-container { max-width: 1600px; gap: 80px; }
-    .hero-text h1 { font-size: 7.5rem; }
-    .video-card-3d { max-width: 850px; }
-}
-
-@media (max-width: 1024px) {
-    .masonry { column-count: 3; }
-    .hero-container {
-        flex-direction: column;
-        justify-content: center;
-        text-align: center;
-        gap: 50px;
-    }
-    .hero-text {
-        text-align: center;
-        padding-left: 0;
-        transform: translateY(20px);
-        animation-name: fadeUpMobile;
-    }
-    @keyframes fadeUpMobile { to { opacity: 1; transform: translateY(0); } }
-    
-    .hero-text h1 { font-size: clamp(3.5rem, 8vw, 5rem); text-shadow: 2px 5px 15px rgba(0,0,0,0.6); }
-    .hero-text p { margin-left: 0; font-size: 1.2rem; }
-    
-    .hero-video-section {
-        justify-content: center;
-        width: 100%;
-        transform: translateY(40px);
-        animation-name: fadeUpMobile;
-    }
-    .video-card-3d {
-        transform: rotateY(0) rotateX(5deg);
-        max-width: 80%;
-    }
-    .video-card-3d:hover {
-        transform: rotateY(0) rotateX(0) translateY(-10px);
-    }
-    .floating-active {
-        animation: float3DMobile 6s ease-in-out infinite;
-    }
-    @keyframes float3DMobile {
-        0% { transform: rotateX(5deg) translateY(0px); }
-        50% { transform: rotateX(8deg) translateY(-12px); }
-        100% { transform: rotateX(5deg) translateY(0px); }
-    }
-}
-
-@media (max-width: 820px) {
-    .video-card-3d { max-width: 90%; }
-}
-
-@media(max-width: 768px) { 
-    .masonry{column-count:2;} 
-    .hero { padding: 80px 0; }
-    .hero-text h1 { font-size: 4rem; } 
-    .hero-container { gap: 30px; }
-}
-
-@media (max-width: 600px) {
-    .video-card-3d { max-width: 95%; }
-}
-
-@media (max-width: 480px) {
-    .hero-text h1 { font-size: 3rem; }
-    .hero-text p { font-size: 1rem; }
-    .video-card-3d { border-radius: 12px; }
-    .video-card-3d::before { border-radius: 14px; }
-    .video-glass-border { border-radius: 12px; }
-    .play-pause-indicator { width: 60px; height: 60px; font-size: 20px; }
-    .masonry { column-count: 1; }
-}
-
-@media (max-width: 375px) {
-    .hero-text h1 { font-size: 2.6rem; }
-    .back-btn { padding: 8px 18px; font-size: 10px; }
-    .book-now-btn { padding: 10px 20px; font-size: 11px; }
-}
-</style>
+        @media (max-width: 960px) {
+            .hero-container { grid-template-columns: 1fr; text-align: center; gap: 30px; }
+            .video-card-3d { transform: none; }
+            .lf-couple-panel { padding: 26px 18px 30px; }
+        }
+    </style>
 </head>
 <body>
 
 <nav class="back-nav">
-    <a href="index.html" onclick="if(history.length>1){history.back();return false;}" class="back-btn" data-magnetic><i class="fas fa-arrow-left"></i> BACK</a>
+    <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> BACK</a>
 </nav>
 
-<a href="Book/book.html" class="book-now-btn" data-magnetic>BOOK YOUR STORY</a>
+<a href="Book/book.html" class="book-now-btn">BOOK YOUR STORY</a>
 
-<!-- REDESIGNED HERO SECTION -->
 <section class="hero">
-    <!-- Cinematic Blurred Background -->
-    <video class="hero-bg-video" autoplay loop muted playsinline>
-        <source src="https://res.cloudinary.com/dgt2qa9fm/video/upload/v1783858187/Groom_Teaser_nmuyfb.mp4" type="video/mp4">
-    </video>
+    <canvas class="hero-bg-video" id="heroBgCanvas" aria-hidden="true"></canvas>
     <div class="hero-overlay"></div>
 
     <div class="hero-container">
-        <!-- Typography Side -->
         <div class="hero-text">
-            <h1 class="ln"><span>Eternal Love</span></h1>
-            <p class="ln"><span>Wedding Cinema</span></p>
+            <span class="lf-script-light">Sacred Vows &amp; Royal Stories</span>
+            <h1>Eternal Love</h1>
+            <p>Wedding Cinema</p>
         </div>
-        
-        <!-- 3D Video Card Side -->
+
         <div class="hero-video-section">
             <div class="video-card-3d" id="teaserCard">
-                <div class="video-glass-border"></div>
-                
-                <!-- Strictly configured video settings for premium feel -->
-                <video class="floating-video" id="teaserVideo" autoplay loop  playsinline disablePictureInPicture controlsList="nodownload nofullscreen noplaybackrate">
+                <video class="floating-video" id="teaserVideo" autoplay loop playsinline disablePictureInPicture controlsList="nodownload nofullscreen noplaybackrate">
                     <source src="https://res.cloudinary.com/dgt2qa9fm/video/upload/v1783858187/Groom_Teaser_nmuyfb.mp4" type="video/mp4">
                 </video>
-                
-                <!-- Custom Tap/Click interactions -->
                 <div class="play-pause-indicator" id="playPauseIndicator">
                     <i class="fas fa-pause"></i>
                 </div>
@@ -452,13 +169,73 @@ footer { background: #000; color: #fff; padding: 60px 5%; text-align: center; }
     </div>
 </section>
 
-<section class="gallery">
-    <h2 style="text-align:center; color:var(--dark); font-family:'Playfair Display'; margin-bottom:40px; font-size: 2.5rem;">The Gallery</h2>
-    <div class="masonry" id="gallery"></div>
+<!-- TOP-LEVEL WEDDING COLLECTIONS + CLICKABLE MOHIT & ALPHA FOLDER -->
+<section class="gallery" id="wedding-gallery">
+    <div class="gallery-head">
+        <span class="lf-eyebrow">Curated Exhibitions</span>
+        <h2 data-reveal>The Gallery</h2>
+        <p>Select a wedding collection or open the Mohit &amp; Alpha folder to explore their film and celebration chapters.</p>
+    </div>
+
+    <!-- Top Folder Navigation Bar -->
+    <div class="lf-album-tabs" id="topFolderTabs" role="tablist" aria-label="Wedding Folders">
+        <div id="albumTabs" style="display:contents;"></div>
+        <button type="button" class="lf-album-tab is-folder" id="mohitAlphaFolderBtn" role="tab" aria-selected="false" aria-controls="mohitAlphaPanel">
+            <i class="fas fa-folder-open" aria-hidden="true"></i>
+            <span>Mohit &amp; Alpha</span>
+            
+        </button>
+    </div>
+
+    <!-- Standard Wedding Collections Panel -->
+    <div id="standardGalleryPanel">
+        <div class="lf-album-banner" id="albumBanner"></div>
+        <div class="masonry" id="gallery"></div>
+        <div class="lf-load-more-wrap" id="loadMoreWrap"></div>
+    </div>
+
+    <!-- Mohit & Alpha Folder Panel (Opens on click of top Mohit & Alpha folder) -->
+    <div class="lf-couple-panel" id="mohitAlphaPanel" hidden aria-label="Mohit and Alpha Wedding Story">
+        <div class="lf-couple-intro">
+            <div>
+                <div class="lf-story-video-card">
+                    <video
+                        id="mohitAlphaVideo"
+                        class="lf-story-video"
+                        controls
+                        playsinline
+                        preload="metadata"
+                        poster="https://res.cloudinary.com/dgt2qa9fm/video/upload/a_270,so_1,f_jpg,q_auto,w_900/v1796931928/Carnival_Reel_Verticale_1_pgvlbe.jpg">
+                        <source src="https://res.cloudinary.com/dgt2qa9fm/video/upload/a_270,q_auto/v1796931928/Carnival_Reel_Verticale_1_pgvlbe.mp4" type="video/mp4">
+                    </video>
+                </div>
+                <div class="lf-story-video-bar">
+                    <button type="button" class="lf-sound-pill" id="mohitSoundToggle">
+                        <i class="fas fa-volume-up" aria-hidden="true"></i>
+                        <span>Play Film With Sound</span>
+                    </button>
+                    <span class="lf-story-video-note">Mohit &amp; Alpha &bull; Carnival Reel</span>
+                </div>
+            </div>
+
+            <div class="lf-couple-heading">
+                <span class="lf-eyebrow">Featured Couple Folder</span>
+                <span class="lf-script" style="font-size: clamp(2.8rem, 4.8vw, 4.2rem); margin-top: 10px;">Mohit &amp; Alpha</span>
+            </div>
+        </div>
+
+        <div class="lf-album-tabs" id="mohitAlphaTabs" role="tablist" aria-label="Mohit and Alpha Chapters"></div>
+        <div class="lf-album-banner" id="mohitAlphaBanner"></div>
+        <div class="masonry" id="mohitAlphaGallery"></div>
+        <div class="lf-load-more-wrap" id="mohitAlphaLoadMore"></div>
+    </div>
 </section>
 
-<section style="background:var(--dark); color: #fff;">
-    <h2 style="text-align:center; color:var(--gold); padding-top:60px; font-family:'Playfair Display'; font-size: 2.5rem;">Cinematic Films</h2>
+<section class="films-section">
+    <div style="text-align:center;">
+        <span class="lf-eyebrow" style="color: var(--lf-champagne);">Motion Pictures</span>
+        <h2 data-reveal>Cinematic Films</h2>
+    </div>
     <div class="video-grid" id="videos"></div>
 </section>
 
@@ -466,153 +243,225 @@ footer { background: #000; color: #fff; padding: 60px 5%; text-align: center; }
     <div class="footer-logo">Lunaro Films</div>
     <p>We capture the soul of your most precious moments.</p>
     <div class="footer-socials">
-        <a href="https://www.instagram.com/lunarofilms?igsh=MXI1eGE0OXZubGg5bw=="><i class="fab fa-instagram"></i></a>
+        <a href="https://wa.me/919558120427" target="_blank" rel="noopener noreferrer" class="footer-social-btn wa-social" aria-label="Chat on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="https://www.instagram.com/lunarofilms?igsh=MXI1eGE0OXZubGg5bw==" target="_blank" rel="noopener noreferrer" class="footer-social-btn ig-social" aria-label="Lunaro Films Instagram"><i class="fab fa-instagram"></i></a>
     </div>
-    <p style="font-size: 12px; opacity: 0.5;">&copy; 2025 Lunaro Films. All Rights Reserved.</p>
+    <p style="font-size: 12px; opacity: 0.6;">&copy; 2025 Lunaro Films. All Rights Reserved.</p>
 </footer>
 
-<div id="lightbox" onclick="if(event.target === this) this.style.display='none'">
-    <button id="prevBtn" class="lf-lb-btn" aria-label="Previous" onclick="event.stopPropagation(); changeImage(-1)"><i class="fas fa-chevron-left"></i></button>
-    <img id="lightImg" onclick="event.stopPropagation()" alt="Wedding photograph">
-    <button id="nextBtn" class="lf-lb-btn" aria-label="Next" onclick="event.stopPropagation(); changeImage(1)"><i class="fas fa-chevron-right"></i></button>
-    <button class="lf-lb-close" aria-label="Close" onclick="event.stopPropagation(); document.getElementById('lightbox').style.display='none'">&times;</button>
+<div class="floating-btns">
+    <a href="https://wa.me/919558120427" target="_blank" rel="noopener noreferrer" class="float-btn wa-btn" aria-label="Chat on WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <a href="https://www.instagram.com/lunarofilms?igsh=MXI1eGE0OXZubGg5bw==" target="_blank" rel="noopener noreferrer" class="float-btn ig-btn" aria-label="Lunaro Films on Instagram">
+        <i class="fab fa-instagram"></i>
+    </a>
 </div>
 
-<script>
-// 🔒 SECURITY SYSTEM
-document.addEventListener("contextmenu", e => e.preventDefault());
-document.addEventListener("dragstart", e => e.preventDefault());
 
-document.addEventListener("keydown", function(e) {
-    if (e.key === "F12") e.preventDefault();
-    if (e.ctrlKey && e.shiftKey && e.key === "I") e.preventDefault();
-    if (e.ctrlKey && e.key === "U") e.preventDefault();
-    if (e.key === "PrintScreen") {
-        document.body.style.background = "black";
-        setTimeout(() => document.body.style.background = "", 100);
-    }
-});
+<div id="lightbox">
+    <button id="prevBtn" class="lf-lb-btn" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+    <img id="lightImg" alt="Wedding photograph">
+    <button id="nextBtn" class="lf-lb-btn" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+    <button class="lf-lb-close" aria-label="Close">&times;</button>
+</div>
 
-
-// 🎬 HERO VIDEO INTERACTION (TAP/CLICK TO PAUSE/PLAY)
-const teaserCard = document.getElementById("teaserCard");
-const teaserVideo = document.getElementById("teaserVideo");
-const playPauseIndicator = document.getElementById("playPauseIndicator");
-
-if(teaserCard && teaserVideo) {
-    // Handling click/touch correctly for mobile and desktop
-    teaserCard.addEventListener("click", () => {
-        if(teaserVideo.paused) {
-            teaserVideo.play();
-            teaserCard.classList.remove("paused");
-            playPauseIndicator.innerHTML = '<i class="fas fa-pause"></i>';
-            
-            // Show pause icon momentarily then hide
-            playPauseIndicator.style.opacity = '1';
-            playPauseIndicator.style.transform = 'translate(-50%, -50%) scale(1)';
-            setTimeout(() => {
-                if(!teaserVideo.paused) {
-                    playPauseIndicator.style.opacity = '0';
-                    playPauseIndicator.style.transform = 'translate(-50%, -50%) scale(0.8)';
-                }
-            }, 600);
-        } else {
-            teaserVideo.pause();
-            teaserCard.classList.add("paused");
-            playPauseIndicator.innerHTML = '<i class="fas fa-play"></i>';
-        }
-    });
-    
-    // Add floating animation class smoothly after entrance
-    setTimeout(() => {
-        teaserCard.classList.add("floating-active");
-    }, 1500);
-}
-
-// 🖼️ GALLERY POPULATOR
-const gallery = document.getElementById("gallery");
-const weddingImages = [
-    "https://images.unsplash.com/photo-1781077125278-db597b27ee84?fm=jpg&q=80&w=1200&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1756483560049-e7b2208f99a0?fm=jpg&q=80&w=1200&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1587271636175-90d58cdad458?fm=jpg&q=80&w=1200&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1722952934661-dde241aeb591?fm=jpg&q=80&w=1200&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1756190564669-215843660e93?fm=jpg&q=80&w=1200&auto=format&fit=crop",
-    "https://images.unsplash.com/photo-1759906760564-f9b2966e1c82?fm=jpg&q=80&w=1200&auto=format&fit=crop",
-    "https://images.pexels.com/photos/29370687/pexels-photo-29370687/free-photo-of-beautiful-indian-bride-in-traditional-attire.jpeg?cs=tinysrgb&dpr=1&w=1200",
-    "https://images.pexels.com/photos/35457634/pexels-photo-35457634.jpeg?auto=compress&cs=tinysrgb&w=1200"
-];
-let currentIndex = 0;
-const lightbox = document.getElementById("lightbox");
-const lightImg = document.getElementById("lightImg");
-function openImage(index) {
-    currentIndex = index;
-    lightImg.src = weddingImages[currentIndex];
-    lightbox.style.display = "flex";
-}
-function changeImage(step) {
-    currentIndex += step;
-    if (currentIndex >= weddingImages.length) currentIndex = 0;
-    if (currentIndex < 0) currentIndex = weddingImages.length - 1;
-    lightImg.src = weddingImages[currentIndex];
-}
-weddingImages.forEach((src, index) => {
-    let div = document.createElement("div");
-    div.className = "photo-item";
-    div.setAttribute("data-tilt-3d", "");
-    div.setAttribute("data-tilt-max", "3");
-    div.innerHTML = `<img src="${src}" draggable="false" loading="lazy">`;
-    div.onclick = () => openImage(index);
-    gallery.appendChild(div);
-});
-document.addEventListener("keydown", (e) => {
-    if (lightbox.style.display === "flex") {
-        if (e.key === "ArrowRight") changeImage(1);
-        if (e.key === "ArrowLeft") changeImage(-1);
-        if (e.key === "Escape") lightbox.style.display = "none";
-    }
-});
-let startX = 0;
-lightbox.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; });
-lightbox.addEventListener("touchend", (e) => {
-    let diff = startX - e.changedTouches[0].clientX;
-    if (Math.abs(diff) > 50) changeImage(diff > 0 ? 1 : -1);
-});
-
-// 🎥 VIDEO POPULATOR
-const vids = [
-    { link: "https://youtu.be/-bYAMk91Lzc?si=tSG5mrnRoapypO8q", thumb: "https://i.ytimg.com/vi/-bYAMk91Lzc/hqdefault.jpg" },
-    { link: "https://youtu.be/tyBJioe8gOs?si=f7bIDzCWJ4lRWQTN", thumb: "https://i.ytimg.com/vi/tyBJioe8gOs/hqdefault.jpg" },
-    { link: "https://youtu.be/OYQzr1VV5Eg?si=eE4sJ_2hVpPykf5a", thumb: "https://i.ytimg.com/vi/OYQzr1VV5Eg/hqdefault.jpg" }   
-];
-
-const videoDiv = document.getElementById("videos");
-vids.forEach(v => {
-    let card = document.createElement("div");
-    card.className = "video-card";
-    card.setAttribute("data-tilt-3d", "");
-    card.setAttribute("data-tilt-max", "5");
-    card.onclick = () => window.open(v.link, "_blank", "noopener,noreferrer");
-    card.innerHTML = `
-        <div class="video-thumb">
-            <img src="${v.thumb}" draggable="false" loading="lazy">
-            <i class="fas fa-play-circle"></i>
-        </div>
-    `;
-    videoDiv.appendChild(card);
-});
-</script>
-<script>
-document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") {
-        var lb = document.getElementById("lightbox");
-        if (lb && lb.style.display === "flex") lb.style.display = "none";
-    }
-});
-</script>
-<script src="assets/Script/lenis.min.js" defer></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+<script src="assets/Script/photo-manifest.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="assets/Script/cinematic-3d.js" defer></script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // Hero video tap/click toggle — syncs foreground & background video together
+    var teaserCard = document.getElementById('teaserCard');
+    var teaserVideo = document.getElementById('teaserVideo');
+    var playPauseIndicator = document.getElementById('playPauseIndicator');
+
+    function startUnmutedHero(fgVideo, bgVideo) {
+        if (!fgVideo) return;
+        if (bgVideo) bgVideo.muted = true;
+        fgVideo.muted = false;
+        fgVideo.volume = 1.0;
+        var p = fgVideo.play();
+        if (p && p.catch) {
+            p.catch(function () {
+                // Browser blocked unmuted autoplay before gesture: play muted, then unmute on first interaction
+                fgVideo.muted = true;
+                fgVideo.play().catch(function () {});
+                var unlockAudio = function () {
+                    if (!fgVideo.paused) {
+                        fgVideo.muted = false;
+                        fgVideo.volume = 1.0;
+                    }
+                    document.removeEventListener('pointerdown', unlockAudio);
+                    document.removeEventListener('keydown', unlockAudio);
+                };
+                document.addEventListener('pointerdown', unlockAudio, { once: true });
+                document.addEventListener('keydown', unlockAudio, { once: true });
+            });
+        }
+    }
+
+    startUnmutedHero(teaserVideo, null);
+    if (teaserCard && teaserVideo) {
+        teaserCard.addEventListener('click', function () {
+            if (teaserVideo.paused) {
+                teaserVideo.muted = false;
+                teaserVideo.volume = 1.0;
+                teaserVideo.play();
+                
+                teaserCard.classList.remove('paused');
+                playPauseIndicator.innerHTML = '<i class="fas fa-pause"></i>';
+            } else {
+                teaserVideo.pause();
+                
+                teaserCard.classList.add('paused');
+                playPauseIndicator.innerHTML = '<i class="fas fa-play"></i>';
+            }
+        });
+    }
+
+    var standardPanel = document.getElementById('standardGalleryPanel');
+    var mohitPanel = document.getElementById('mohitAlphaPanel');
+    var mohitFolderBtn = document.getElementById('mohitAlphaFolderBtn');
+    var mohitVideo = document.getElementById('mohitAlphaVideo');
+    var mohitSoundBtn = document.getElementById('mohitSoundToggle');
+    var albumTabsEl = document.getElementById('albumTabs');
+
+    function updateSoundButton() {
+        if (!mohitSoundBtn || !mohitVideo) return;
+        if (mohitVideo.paused) {
+            mohitSoundBtn.innerHTML = '<i class="fas fa-play" aria-hidden="true"></i><span>Play Film With Sound</span>';
+        } else if (mohitVideo.muted) {
+            mohitSoundBtn.innerHTML = '<i class="fas fa-volume-mute" aria-hidden="true"></i><span>Unmute Sound</span>';
+        } else {
+            mohitSoundBtn.innerHTML = '<i class="fas fa-volume-up" aria-hidden="true"></i><span>Sound On &bull; Mute</span>';
+        }
+    }
+
+    if (mohitSoundBtn && mohitVideo) {
+        mohitSoundBtn.addEventListener('click', function () {
+            if (teaserVideo) teaserVideo.pause();  if (teaserCard) teaserCard.classList.add('paused'); if (playPauseIndicator) playPauseIndicator.innerHTML = '<i class="fas fa-play"></i>';
+            if (mohitVideo.paused) {
+                mohitVideo.muted = false;
+                mohitVideo.volume = 1.0;
+                mohitVideo.play().catch(function () {
+                    mohitVideo.muted = true;
+                    mohitVideo.play();
+                });
+            } else {
+                mohitVideo.muted = !mohitVideo.muted;
+                if (!mohitVideo.muted) mohitVideo.volume = 1.0;
+            }
+            updateSoundButton();
+        });
+        mohitVideo.addEventListener('play', function () {
+            if (teaserVideo) teaserVideo.pause();  if (teaserCard) teaserCard.classList.add('paused'); if (playPauseIndicator) playPauseIndicator.innerHTML = '<i class="fas fa-play"></i>';
+            updateSoundButton();
+        });
+        mohitVideo.addEventListener('pause', updateSoundButton);
+        mohitVideo.addEventListener('volumechange', updateSoundButton);
+    }
+
+    function openMohitAlphaFolder() {
+        if (standardPanel) standardPanel.hidden = true;
+        if (mohitPanel) mohitPanel.hidden = false;
+        if (albumTabsEl) {
+            albumTabsEl.querySelectorAll('.lf-album-tab').forEach(function (t) {
+                t.classList.remove('is-active');
+                t.setAttribute('aria-pressed', 'false');
+            });
+        }
+        if (mohitFolderBtn) {
+            mohitFolderBtn.classList.add('is-active');
+            mohitFolderBtn.setAttribute('aria-selected', 'true');
+        }
+    }
+
+    function closeMohitAlphaFolder() {
+        if (mohitVideo && !mohitVideo.paused) {
+            mohitVideo.pause();
+        }
+        if (mohitPanel) mohitPanel.hidden = true;
+        if (standardPanel) standardPanel.hidden = false;
+        if (mohitFolderBtn) {
+            mohitFolderBtn.classList.remove('is-active');
+            mohitFolderBtn.setAttribute('aria-selected', 'false');
+        }
+    }
+
+    if (window.LUNARO_PHOTOS && window.LunaroGallery) {
+        var c = window.LUNARO_PHOTOS.collections;
+
+        // 1. Standard Wedding Collections Gallery
+        window.LunaroGallery.mount({
+            containerId: 'gallery',
+            tabsId: 'albumTabs',
+            bannerId: 'albumBanner',
+            loadMoreId: 'loadMoreWrap',
+            pageSize: 18,
+            albums: [
+                { id: 'collection-2', shortLabel: 'Wedding Collection II', title: 'Wedding Collection II', script: 'Royal Ceremonies', accent: 'Grand Ceremonies', images: c.weddingCollection2.images },
+                { id: 'collection-1', shortLabel: 'Wedding Collection I', title: 'Wedding Collection I', script: 'Timeless Grace', accent: 'Editorial Portraits', images: c.weddingCollection1.images },
+                { id: 'vikas-rinkal', shortLabel: 'Vikas & Rinkal', title: 'Vikas & Rinkal', script: 'Vikas & Rinkal', accent: 'Couple Story', images: c.vikasRinkal.images }
+            ]
+        });
+
+        // Clicking any standard collection tab closes Mohit & Alpha folder cleanly
+        if (albumTabsEl) {
+            albumTabsEl.querySelectorAll('.lf-album-tab').forEach(function (btn) {
+                btn.addEventListener('click', closeMohitAlphaFolder);
+            });
+        }
+
+        // 2. Mohit & Alpha Folder Chapters (Wedding, Sangeet, Bollywood Night, Haldi)
+        window.LunaroGallery.mount({
+            containerId: 'mohitAlphaGallery',
+            tabsId: 'mohitAlphaTabs',
+            bannerId: 'mohitAlphaBanner',
+            loadMoreId: 'mohitAlphaLoadMore',
+            pageSize: 18,
+            albums: [
+                { id: 'mohit-alpha-wedding', shortLabel: 'Wedding', title: 'Mohit & Alpha — Wedding', accent: 'Chapter 01 • Sacred Vows', images: c.mohitAlphaWedding.images },
+                { id: 'mohit-alpha-sangeet', shortLabel: 'Sangeet', title: 'Mohit & Alpha — Sangeet', accent: 'Chapter 02 • Rhythm & Lights', images: c.mohitAlphaSangeet.images },
+                { id: 'mohit-alpha-bollywood', shortLabel: 'Bollywood Night (Sangeet)', title: 'Mohit & Alpha — Bollywood Night', accent: 'Chapter 03 • Sangeet Celebration', images: c.mohitAlphaBollywood.images },
+                { id: 'mohit-alpha-haldi', shortLabel: 'Haldi', title: 'Mohit & Alpha — Haldi', accent: 'Chapter 04 • Sunlit Hues', images: c.mohitAlphaHaldi.images }
+            ]
+        });
+
+        if (mohitFolderBtn) {
+            mohitFolderBtn.addEventListener('click', openMohitAlphaFolder);
+        }
+
+        // Deep-link support: Wedding.html#mohit-alpha or #mohit-alpha-*
+        var hash = (window.location.hash || '').replace('#', '').toLowerCase();
+        if (hash === 'mohit-alpha' || hash.indexOf('mohit-alpha-') === 0) {
+            openMohitAlphaFolder();
+            var galSection = document.getElementById('wedding-gallery');
+            if (galSection) {
+                setTimeout(function () { galSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
+            }
+        }
+    }
+
+    // Preserved Cinematic Films (YouTube)
+    var vids = [
+        { link: "https://youtu.be/-bYAMk91Lzc?si=tSG5mrnRoapypO8q", thumb: "https://i.ytimg.com/vi/-bYAMk91Lzc/hqdefault.jpg", label: "Wedding Film I" },
+        { link: "https://youtu.be/tyBJioe8gOs?si=f7bIDzCWJ4lRWQTN", thumb: "https://i.ytimg.com/vi/tyBJioe8gOs/hqdefault.jpg", label: "Wedding Film II" },
+        { link: "https://youtu.be/OYQzr1VV5Eg?si=eE4sJ_2hVpPykf5a", thumb: "https://i.ytimg.com/vi/OYQzr1VV5Eg/hqdefault.jpg", label: "Wedding Film III" }
+    ];
+    var videoDiv = document.getElementById('videos');
+    vids.forEach(function (v) {
+        var card = document.createElement('a');
+        card.className = 'video-card';
+        card.href = v.link;
+        card.target = '_blank';
+        card.rel = 'noopener noreferrer';
+        card.setAttribute('aria-label', 'Watch ' + v.label);
+        card.innerHTML = '<div class="video-thumb"><img src="' + v.thumb + '" alt="' + v.label + '" loading="lazy" draggable="false"><i class="fas fa-play-circle"></i></div>';
+        videoDiv.appendChild(card);
+    });
+});
+</script>
 </body>
 </html>

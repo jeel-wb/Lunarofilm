@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Lunaro Films</title>
+<script>
+(function () {
+    var p = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+    var last = p.split('/').pop();
+    var map = {
+        'prewedding': 'Prewedding.html',
+        'pre-wedding': 'Prewedding.html',
+        'wedding': 'Wedding.html',
+        'weddings': 'Wedding.html',
+        'events': 'events.html',
+        'celebrations': 'events.html',
+        'corporate': 'corporate.html',
+        'book': 'Book/book.html'
+    };
+    var base = window.location.pathname.replace(/[^\/]+$/, '');
+    if (map[last]) {
+        window.location.replace(base + map[last] + window.location.search + window.location.hash);
+    } else {
+        window.location.replace(base + 'index.html');
+    }
+})();
+</script>
+</head>
+<body></body>
+</html>
