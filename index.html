@@ -13,7 +13,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
     <link rel="icon" type="image/png" href="assets/lunaro_exact_icon.png">
     <link rel="apple-touch-icon" href="assets/lunaro_exact_icon.png">
-    <link rel="stylesheet" href="assets/Stylesheet/cinematic-3d.css">
+    <link rel="stylesheet" href="assets/Stylesheet/cinematic-3d.css?v=12">
     <style>
 * {
     margin: 0;
@@ -651,24 +651,127 @@ footer {
     </div>
 </section>
 
-<!-- WEDDING COLLECTION — CURATED 4-ALBUM EDITORIAL GRID -->
-<section class="lf-collection-section" id="wedding-collection" aria-label="Wedding Collection Showcase">
-    <div class="lf-collection-inner">
-        <div class="lf-collection-head">
-            <div>
-                <span class="lf-eyebrow" style="color: var(--lf-champagne);">Signature Albums</span>
-                <h2>Wedding Collection</h2>
+<!-- WEDDING COLLECTION — LUNARO FILMS IVORY SCREENING ROOM + PS5 BOOKSHELF -->
+<section class="lf-sr-section" id="wedding-collection" aria-label="Lunaro Films Private Screening Room">
+    <div class="lf-sr-wrap">
+        <header class="lf-sr-header">
+            <div class="lf-sr-brand-lockup">
+                <img src="https://res.cloudinary.com/dgt2qa9fm/image/upload/v1783886823/logo-dark_iitq5w.png" alt="Lunaro Films Logo" class="lf-sr-logo-mark">
+                <div class="lf-sr-title-group">
+                    <span class="lf-sr-script">Private Screening Room</span>
+                    <h2 class="lf-sr-heading">Lunaro Films Collection</h2>
+                </div>
             </div>
-            <a href="Wedding.html" class="lf-btn-ghost">
-                <span>All Wedding Albums</span>
-                <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
+            <div class="lf-sr-head-right">
+                <span class="lf-sr-hint">Hover a spine to preview cover &bull; Tap to play</span>
+                <a href="Wedding.html" class="lf-btn-ghost">
+                    <span>All Wedding Albums</span>
+                    <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </header>
 
-        <div class="lf-collection-grid" id="lfCollectionGrid">
-            <!-- Populated cleanly from shared photo-manifest.js (authentic Wedding albums only) -->
+        <div class="lf-sr-experience" id="lfSrExperience">
+            <div class="lf-sr-stage" id="lfSrStage">
+                <canvas id="lfSrCanvas" width="1671" height="941" aria-label="Photorealistic Lunaro Films studio with cameras, OLED television, branded DVD player, studio speakers, and film collection" role="img"></canvas>
+                <div id="lfSrHotspots" class="lf-sr-hotspots"></div>
+                <div class="lf-sr-loading" id="lfSrLoading">Preparing the screening room…</div>
+
+                <!-- 3D Vertical Bookshelf + PS5-Style Side Cover Preview (Fixed 7 Films Only, No Add Button) -->
+                <div class="lf-ps5-shelf-wrap" id="lfPs5ShelfWrap" aria-label="Film bookshelf">
+                    <div class="lf-ps5-shelf-track" id="lfPs5Spines" role="list"></div>
+                    <button type="button" class="lf-ps5-preview is-open" id="lfPs5Preview" aria-label="Play selected film">
+                        <div class="lf-ps5-cover-box">
+                            <span class="lf-ps5-cover-spine-tag" aria-hidden="true"></span>
+                            <img id="lfPs5CoverImg" src="https://res.cloudinary.com/dgt2qa9fm/image/upload/f_auto,q_auto,w_480/v1796931567/001_13.jpg_p7eci4.jpg" alt="Mohit &amp; Alpha">
+                        </div>
+                        <div class="lf-ps5-preview-meta">
+                            <span class="lf-ps5-preview-eyebrow" id="lfPs5PreviewNum">DISC 01</span>
+                            <span class="lf-ps5-preview-title" id="lfPs5PreviewTitle">Mohit &amp; Alpha</span>
+                            <span class="lf-ps5-preview-sub" id="lfPs5PreviewSub">Carnival Reel</span>
+                            <span class="lf-ps5-preview-cta"><i class="fas fa-play"></i> <span id="lfPs5PreviewCta">Play Film</span></span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <details class="lf-sr-panel" id="lfSrPanel">
+                <summary aria-label="Open player controls" title="Player controls">
+                    <span class="lf-sr-panel-icon" aria-hidden="true">&#9656;</span>
+                    <span>Controls &amp; Film Collection</span>
+                </summary>
+                <div class="lf-sr-panel-inner">
+                    <div class="lf-sr-panel-top">
+                        <div class="lf-sr-status" id="lfSrStatus">
+                            <span class="lf-sr-status-light"></span>
+                            <span id="lfSrStatusText">Standby</span>
+                        </div>
+                        <div class="lf-sr-header-actions">
+                            <button type="button" class="lf-sr-btn lf-sr-btn-outline" id="lfSrFullRoom" title="Full screen">
+                                <i class="fas fa-expand"></i>
+                                <span>Full screen</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lf-sr-console">
+                        <div class="lf-sr-now-playing">
+                            <div class="lf-sr-disc-symbol" id="lfSrDiscSymbol"><i></i></div>
+                            <div>
+                                <div class="lf-sr-eyebrow" id="lfSrNowLabel">DVD PLAYER</div>
+                                <div class="lf-sr-track" id="lfSrNowTitle">No disc loaded</div>
+                                <div class="lf-sr-track-detail" id="lfSrNowDetail">Choose a film from the shelf</div>
+                            </div>
+                        </div>
+
+                        <div class="lf-sr-transport">
+                            <div class="lf-sr-buttons">
+                                <button type="button" class="lf-sr-round-btn" id="lfSrPrev" aria-label="Previous film" title="Previous film"><i class="fas fa-backward-step"></i></button>
+                                <button type="button" class="lf-sr-round-btn lf-sr-main-play" id="lfSrPlay" aria-label="Play" title="Play"><i class="fas fa-play"></i></button>
+                                <button type="button" class="lf-sr-round-btn" id="lfSrNext" aria-label="Next film" title="Next film"><i class="fas fa-forward-step"></i></button>
+                            </div>
+                            <div class="lf-sr-timeline">
+                                <span id="lfSrElapsed">0:00</span>
+                                <input type="range" id="lfSrSeek" min="0" max="1000" value="0" aria-label="Seek playback">
+                                <span id="lfSrDuration">0:00</span>
+                            </div>
+                        </div>
+
+                        <div class="lf-sr-device-controls">
+                            <button type="button" class="lf-sr-device-btn" id="lfSrPower" aria-pressed="false" title="Power on or off">
+                                <i class="fas fa-power-off"></i>
+                                <span>Power</span>
+                            </button>
+                            <button type="button" class="lf-sr-device-btn" id="lfSrEject" title="Eject disc">
+                                <i class="fas fa-eject"></i>
+                                <span>Eject</span>
+                            </button>
+                            <div class="lf-sr-volume-control">
+                                <button type="button" class="lf-sr-device-btn" id="lfSrMute" aria-pressed="false" title="Mute speakers">
+                                    <i class="fas fa-volume-high" id="lfSrVolumeIcon"></i>
+                                    <span>Audio</span>
+                                </button>
+                                <input type="range" id="lfSrVolume" min="0" max="100" value="75" aria-label="Volume">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lf-sr-collection" aria-labelledby="lfSrCollectionTitle">
+                        <div class="lf-sr-collection-head">
+                            <div>
+                                <h3 id="lfSrCollectionTitle">Film Collection</h3>
+                                <p>7 signature films from Lunaro Films.</p>
+                            </div>
+                        </div>
+                        <div class="lf-sr-film-grid" id="lfSrFilmGrid"></div>
+                    </div>
+                </div>
+            </details>
         </div>
     </div>
+
+    <video id="lfSrVideo" playsinline preload="metadata" crossorigin="anonymous" hidden></video>
+    <div class="lf-sr-toast" role="status" id="lfSrToast"></div>
 </section>
 
 <!-- TESTIMONIALS (PRESERVED VERBATIM) -->
@@ -788,7 +891,7 @@ footer {
     </a>
 </div>
 
-<script src="assets/Script/photo-manifest.js"></script>
+<script src="assets/Script/photo-manifest.js?v=10"></script>
 <script>
     // Mobile menu toggle
     const menuToggle = document.getElementById('menu-toggle');
@@ -814,35 +917,669 @@ footer {
         }
     }
 
-    // Populate Curated 4-Album Wedding Collection Grid from shared manifest
-    (function populateCollectionGrid() {
-        const grid = document.getElementById('lfCollectionGrid');
-        if (!grid || !window.LUNARO_PHOTOS) return;
-        const { homepageShowcase, opt, srcset } = window.LUNARO_PHOTOS;
-        homepageShowcase.forEach((item) => {
-            const a = document.createElement('a');
-            a.className = 'lf-album-card';
-            a.href = item.href;
-            a.innerHTML = `
-                <div class="lf-album-thumb">
-                    <img src="${opt(item.cover, 768)}"
-                         srcset="${srcset(item.cover, [480, 768, 1200])}"
-                         sizes="(max-width: 900px) 92vw, 46vw"
-                         alt="${item.title} — Lunaro Films"
-                         loading="lazy"
-                         decoding="async">
-                </div>
-                <div class="lf-album-meta">
-                    <div>
-                        <span class="lf-album-tag">${item.tag}${item.title === "Mohit & Alpha" ? "" : " &bull; " + item.count + " Photos"}</span>
-                        <h3>${item.title}</h3>
-                        <p>${item.subtitle}</p>
-                    </div>
-                    <span class="lf-album-cta">View Album &rarr;</span>
-                </div>
-            `;
-            grid.appendChild(a);
+    // Interactive Lunaro 3D TV, L/R Speakers, DVD Player & 7 Unique CD Spines
+    (function initIvoryScreeningRoom() {
+        'use strict';
+        const $ = (id) => document.getElementById(id);
+        const canvas = $('lfSrCanvas');
+        if (!canvas) return;
+
+        const ctx = canvas.getContext('2d', { alpha: false });
+        const video = $('lfSrVideo');
+        const stage = $('lfSrStage');
+        const hot = $('lfSrHotspots');
+        const spinesEl = $('lfPs5Spines');
+        const previewBtn = $('lfPs5Preview');
+        const previewImg = $('lfPs5CoverImg');
+        const previewNum = $('lfPs5PreviewNum');
+        const previewTitle = $('lfPs5PreviewTitle');
+        const previewSub = $('lfPs5PreviewSub');
+        const previewCta = $('lfPs5PreviewCta');
+        const W = 1671, H = 941;
+
+        const layout = {
+            screen: { x: 457, y: 156, w: 756, h: 423 },
+            dvd: { x: 583, y: 615, w: 506, h: 77 },
+            brand: { x: 601, y: 669 },
+            tray: { x: 649, y: 638, w: 242, h: 19 },
+            display: { x: 905, y: 637, w: 24, h: 21 },
+            eject: { x: 970, y: 648 },
+            play: { x: 1002, y: 648 },
+            power: { x: 1034, y: 648 },
+            speakers: [
+                { x: 371, y: 582, r: 55, box: { x: 303, y: 450, w: 144, h: 239 } },
+                { x: 1300, y: 582, r: 55, box: { x: 1224, y: 450, w: 146, h: 239 } }
+            ]
+        };
+
+        const roomImg = new Image();
+        const logoImg = new Image();
+        logoImg.crossOrigin = 'anonymous';
+        let logoReady = false;
+        logoImg.onload = () => { logoReady = true; };
+        logoImg.src = 'https://res.cloudinary.com/dgt2qa9fm/image/upload/v1783886823/logo-dark_iitq5w.png';
+
+        // Fixed 7 UNIQUE authentic Lunaro Films Cloudinary videos (no add/upload option, zero duplicates, no loop)
+        const films = [
+            {
+                id: 'mohit-alpha', num: '01', title: 'Mohit & Alpha', sub: 'Carnival Reel',
+                albumUrl: 'Wedding.html', color: '#c5a059', light: '#e8d097', ink: '#1f1810', h: 98, tilt: '-0.8deg',
+                cover: 'https://res.cloudinary.com/dgt2qa9fm/image/upload/f_auto,q_auto,w_480/v1796931567/001_13.jpg_p7eci4.jpg',
+                url: 'https://res.cloudinary.com/dgt2qa9fm/video/upload/a_270,q_auto/v1796931928/Carnival_Reel_Verticale_1_pgvlbe.mp4'
+            },
+            {
+                id: 'vikas-rinkal-teaser', num: '02', title: 'Vikas & Rinkal', sub: 'Wedding Teaser',
+                albumUrl: 'Wedding.html', color: '#3c2f23', light: '#685341', ink: '#fdfcf8', h: 108, tilt: '0.6deg',
+                cover: 'https://res.cloudinary.com/dgt2qa9fm/image/upload/f_auto,q_auto,w_480/v1796931461/01.jpg_jqis2e.jpg',
+                url: 'https://res.cloudinary.com/dgt2qa9fm/video/upload/v1796931934/Vikash_Rinkal_Teaser_tuw0fc.mp4'
+            },
+            {
+                id: 'wedding-groom', num: '03', title: 'Wedding I', sub: 'Groom Teaser',
+                albumUrl: 'Wedding.html', color: '#f2eadc', light: '#ffffff', ink: '#2c2218', h: 102, tilt: '-0.5deg',
+                cover: 'https://res.cloudinary.com/dgt2qa9fm/image/upload/f_auto,q_auto,w_480/v1796931226/LF_109_tkiq3m.jpg',
+                url: 'https://res.cloudinary.com/dgt2qa9fm/video/upload/v1783858187/Groom_Teaser_nmuyfb.mp4'
+            },
+            {
+                id: 'prewedding-reel', num: '04', title: 'Pre-Wedding', sub: 'Cinema Reel 01',
+                albumUrl: 'Prewedding.html', color: '#d2b48c', light: '#ead5b8', ink: '#231a12', h: 112, tilt: '0.9deg',
+                cover: 'https://res.cloudinary.com/dgt2qa9fm/image/upload/f_auto,q_auto,w_480/v1796930934/014.jpg_rpfmep.jpg',
+                url: 'https://res.cloudinary.com/dgt2qa9fm/video/upload/v1796931921/Reel_-_1_fkxbj9.mp4'
+            },
+            {
+                id: 'vikas-rinkal-pre', num: '05', title: 'Vikas & Rinkal', sub: 'Pre-Wedding',
+                albumUrl: 'Prewedding.html', color: '#8a8670', light: '#b3ae97', ink: '#fdfcf8', h: 104, tilt: '-0.7deg',
+                cover: 'https://res.cloudinary.com/dgt2qa9fm/image/upload/f_auto,q_auto,w_480/v1796931461/01.jpg_jqis2e.jpg',
+                url: 'https://res.cloudinary.com/dgt2qa9fm/video/upload/v1796931945/Vikash_Rinkal_Pre_Wedding_c909de.mp4'
+            },
+            {
+                id: 'archive-story', num: '06', title: 'Archive Film', sub: 'Signature Story',
+                albumUrl: 'Prewedding.html', color: '#5a4636', light: '#876d57', ink: '#fdfcf8', h: 110, tilt: '0.5deg',
+                cover: 'https://res.cloudinary.com/dgt2qa9fm/image/upload/f_auto,q_auto,w_480/v1783858247/001_eqyjqr.jpg',
+                url: 'https://res.cloudinary.com/dgt2qa9fm/video/upload/v1780817082/Back_cy8hyj.mp4'
+            },
+            {
+                id: 'celebrations', num: '07', title: 'Celebrations', sub: '1st Birthday',
+                albumUrl: 'events.html', color: '#c7a79a', light: '#e3cbc1', ink: '#291e18', h: 100, tilt: '-0.9deg',
+                cover: 'https://res.cloudinary.com/dgt2qa9fm/image/upload/f_auto,q_auto,w_480/v1783886839/00_2_jowrqt.jpg',
+                url: 'https://res.cloudinary.com/dgt2qa9fm/video/upload/v1796678618/Sammarth_s_1St_Birthday_j0gp0m.mp4'
+            }
+        ];
+
+        video.loop = false;
+        let power = false, playing = false, selected = null, previewFilm = films[0];
+        let vol = 0.75, muted = false;
+        let trayOpen = 0, trayTarget = 0, loadingDisc = false;
+        let transitionId = 0, dtLast = performance.now();
+        let audioContext = null, analyser = null, audioData = null, audioFailed = false;
+        let beat = 0, toastTimeout = null, assetReady = false;
+        const scr = layout.screen;
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        const fillRect = (x, y, w, h, c) => { ctx.fillStyle = c; ctx.fillRect(x, y, w, h); };
+        const fmtTime = (s) => (!Number.isFinite(s) || s < 0) ? '0:00' : Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+        const duration = () => Number.isFinite(video.duration) ? video.duration : 0;
+        const current = () => Number.isFinite(video.currentTime) ? video.currentTime : 0;
+
+        function toast(msg) {
+            const el = $('lfSrToast');
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.add('show');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => el.classList.remove('show'), 2800);
+        }
+
+        function setPreview(film) {
+            if (!film) return;
+            previewFilm = film;
+            previewImg.src = film.cover;
+            previewImg.alt = film.title;
+            previewNum.textContent = 'DISC ' + film.num;
+            previewTitle.textContent = film.title;
+            previewSub.textContent = film.sub;
+            const isCurrentPlaying = selected === film && playing;
+            previewCta.textContent = isCurrentPlaying ? 'Playing' : (selected === film ? 'Resume' : 'Play Film');
+            previewBtn.classList.add('is-open');
+            document.querySelectorAll('.lf-ps5-spine').forEach((el) => {
+                el.classList.toggle('is-preview', el.dataset.filmId === film.id);
+            });
+        }
+
+        function drawScreen() {
+            if (!power) return;
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(scr.x, scr.y, scr.w, scr.h);
+            ctx.clip();
+            fillRect(scr.x, scr.y, scr.w, scr.h, '#0d0b09');
+
+            if (selected && !loadingDisc && video.readyState >= 2 && video.videoWidth > 0) {
+                // Pure unobstructed video playback (contain, zero cropping, zero HUD overlay)
+                const scale = Math.min(scr.w / video.videoWidth, scr.h / video.videoHeight);
+                const w = video.videoWidth * scale;
+                const h = video.videoHeight * scale;
+                ctx.drawImage(video, scr.x + (scr.w - w) / 2, scr.y + (scr.h - h) / 2, w, h);
+            } else if (!selected || loadingDisc) {
+                const g = ctx.createRadialGradient(
+                    scr.x + scr.w / 2, scr.y + scr.h / 2, 20,
+                    scr.x + scr.w / 2, scr.y + scr.h / 2, scr.w * 0.65
+                );
+                g.addColorStop(0, '#2a2219');
+                g.addColorStop(1, '#0c0a08');
+                fillRect(scr.x, scr.y, scr.w, scr.h, g);
+
+                if (logoReady) {
+                    ctx.save();
+                    ctx.globalAlpha = 0.85;
+                    ctx.filter = 'brightness(0) invert(1)';
+                    const lw = 72, lh = lw * (logoImg.naturalHeight / Math.max(1, logoImg.naturalWidth));
+                    ctx.drawImage(logoImg, scr.x + scr.w / 2 - lw / 2, scr.y + scr.h / 2 - lh - 22, lw, lh);
+                    ctx.restore();
+                }
+
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillStyle = '#e5cd98';
+                ctx.font = 'italic 34px "Pinyon Script", Georgia, serif';
+                ctx.fillText(loadingDisc ? 'Inserting film…' : 'Private Screening Room', scr.x + scr.w / 2, scr.y + scr.h / 2 + 12);
+
+                ctx.fillStyle = '#fdfcf8';
+                ctx.font = '500 18px "Cormorant Garamond", Georgia, serif';
+                ctx.fillText(loadingDisc && selected ? selected.title.toUpperCase() : 'LUNARO FILMS', scr.x + scr.w / 2, scr.y + scr.h / 2 + 52);
+            }
+            ctx.restore();
+        }
+
+        function drawDVD() {
+            ctx.save();
+            ctx.font = '600 13.5px "Cormorant Garamond", Georgia, serif';
+            ctx.textAlign = 'left';
+            ctx.textBaseline = 'middle';
+            ctx.fillStyle = '#120f0c';
+            ctx.fillText('LUNARO FILMS', layout.brand.x + 0.5, layout.brand.y + 0.9);
+            ctx.fillStyle = '#e4c890';
+            ctx.fillText('LUNARO FILMS', layout.brand.x, layout.brand.y);
+            ctx.restore();
+
+            for (const k of ['eject', 'play', 'power']) {
+                const b = layout[k];
+                ctx.save();
+                ctx.fillStyle = '#2c2926';
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, 5.8, 0, Math.PI * 2);
+                ctx.fill();
+                const accent = (k === 'power' && power) ? '#b1dbbd' : '#e4c890';
+                ctx.strokeStyle = accent;
+                ctx.fillStyle = accent;
+                ctx.lineWidth = 1.05;
+                ctx.lineCap = 'round';
+                ctx.lineJoin = 'round';
+                if (k === 'eject') {
+                    ctx.beginPath();
+                    ctx.moveTo(b.x - 3.1, b.y + 0.7);
+                    ctx.lineTo(b.x, b.y - 3);
+                    ctx.lineTo(b.x + 3.1, b.y + 0.7);
+                    ctx.closePath();
+                    ctx.fill();
+                    ctx.beginPath();
+                    ctx.moveTo(b.x - 3, b.y + 2.65);
+                    ctx.lineTo(b.x + 3, b.y + 2.65);
+                    ctx.stroke();
+                } else if (k === 'play') {
+                    if (playing) {
+                        ctx.fillRect(b.x - 2.6, b.y - 3, 1.7, 6);
+                        ctx.fillRect(b.x + 0.9, b.y - 3, 1.7, 6);
+                    } else {
+                        ctx.beginPath();
+                        ctx.moveTo(b.x - 2, b.y - 3);
+                        ctx.lineTo(b.x + 3, b.y);
+                        ctx.lineTo(b.x - 2, b.y + 3);
+                        ctx.closePath();
+                        ctx.fill();
+                    }
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, 3, -Math.PI * 0.27, Math.PI * 1.27);
+                    ctx.stroke();
+                    ctx.beginPath();
+                    ctx.moveTo(b.x, b.y - 3.7);
+                    ctx.lineTo(b.x, b.y + 0.3);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            if (power) {
+                const d = layout.display;
+                ctx.save();
+                ctx.shadowColor = '#c5a059';
+                ctx.shadowBlur = 4;
+                ctx.font = '700 8px monospace';
+                ctx.fillStyle = loadingDisc ? '#f2d08f' : '#b7e2bc';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(loadingDisc ? 'LD' : selected ? (playing ? fmtTime(current()) : 'PA') : '--', d.x + d.w / 2, d.y + d.h / 2 + 0.5, d.w - 3);
+                ctx.restore();
+            }
+
+            if (trayOpen > 0.003) {
+                const p = trayOpen;
+                const x = layout.tray.x - 3, y = layout.tray.y + 9, w = layout.tray.w + 6, h = 54 * p;
+                ctx.save();
+                ctx.shadowBlur = 10 * p;
+                ctx.shadowColor = 'rgba(20, 14, 9, 0.72)';
+                ctx.shadowOffsetY = 8 * p;
+                ctx.beginPath();
+                ctx.moveTo(x + 5, y);
+                ctx.lineTo(x + w - 5, y);
+                ctx.lineTo(x + w + 10 * p, y + h);
+                ctx.lineTo(x - 10 * p, y + h);
+                ctx.closePath();
+                ctx.fillStyle = '#24201c';
+                ctx.fill();
+                ctx.shadowColor = 'transparent';
+                ctx.strokeStyle = '#6f5c44';
+                ctx.lineWidth = 1.3;
+                ctx.stroke();
+                if (h > 18) {
+                    ctx.beginPath();
+                    ctx.ellipse(x + w / 2, y + h * 0.6, 48 * p, 16 * p, 0, 0, Math.PI * 2);
+                    ctx.fillStyle = loadingDisc ? (selected?.color || '#c5a059') : '#111113';
+                    ctx.fill();
+                    ctx.strokeStyle = '#c5a059';
+                    ctx.stroke();
+                    if (loadingDisc) {
+                        ctx.beginPath();
+                        ctx.ellipse(x + w / 2, y + h * 0.6, 8 * p, 3.8 * p, 0, 0, Math.PI * 2);
+                        ctx.fillStyle = '#15120f';
+                        ctx.fill();
+                    }
+                }
+                ctx.restore();
+            }
+        }
+
+        function drawSpeakers() {
+            if (beat < 0.015 || reduceMotion) return;
+            for (const s of layout.speakers) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r - 2, 0, Math.PI * 2);
+                ctx.clip();
+                const scale = 1 + Math.min(beat, 0.9) * 0.036;
+                ctx.translate(s.x, s.y);
+                ctx.scale(scale, scale);
+                ctx.translate(-s.x, -s.y);
+                ctx.drawImage(roomImg, s.x - s.r - 3, s.y - s.r - 3, 2 * s.r + 6, 2 * s.r + 6, s.x - s.r - 3, s.y - s.r - 3, 2 * s.r + 6, 2 * s.r + 6);
+                ctx.restore();
+            }
+        }
+
+        function paint(timestamp) {
+            const dt = Math.min(0.08, Math.max(0, (timestamp - dtLast) / 1000));
+            dtLast = timestamp;
+            trayOpen += (trayTarget - trayOpen) * (reduceMotion ? 1 : Math.min(1, dt * 9));
+            if (Math.abs(trayTarget - trayOpen) < 0.002) trayOpen = trayTarget;
+
+            let targetBeat = 0;
+            if (playing && !muted && vol > 0 && selected) {
+                if (analyser && !audioFailed && audioData) {
+                    try {
+                        analyser.getByteFrequencyData(audioData);
+                        let sum = 0;
+                        const bins = Math.min(12, audioData.length);
+                        for (let i = 0; i < bins; i++) sum += audioData[i];
+                        targetBeat = sum / (255 * bins);
+                    } catch (_) {
+                        targetBeat = 0;
+                    }
+                }
+                if (targetBeat < 0.02) {
+                    targetBeat = 0.14 + Math.abs(Math.sin(timestamp * 0.0072)) * 0.18;
+                }
+            }
+            beat += (targetBeat - beat) * 0.22;
+
+            if (assetReady) {
+                ctx.setTransform(canvas.width / W, 0, 0, canvas.height / H, 0, 0);
+                ctx.drawImage(roomImg, 0, 0, W, H);
+                drawScreen();
+                drawDVD();
+                drawSpeakers();
+            }
+            if (timestamp % 100 < 20) syncTime();
+            requestAnimationFrame(paint);
+        }
+
+        function resize() {
+            const rect = stage.getBoundingClientRect();
+            const ratio = Math.min(window.devicePixelRatio || 1, 2);
+            const width = Math.max(1, Math.round(rect.width * ratio));
+            const height = Math.max(1, Math.round(rect.height * ratio));
+            if (canvas.width !== width || canvas.height !== height) {
+                canvas.width = width;
+                canvas.height = height;
+            }
+        }
+
+        function addHotspot(label, x, y, w, h, onClick) {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'lf-sr-hotspot';
+            b.title = label;
+            b.setAttribute('aria-label', label);
+            b.style.left = (x / W * 100) + '%';
+            b.style.top = (y / H * 100) + '%';
+            b.style.width = (w / W * 100) + '%';
+            b.style.height = (h / H * 100) + '%';
+            b.addEventListener('click', onClick);
+            hot.appendChild(b);
+        }
+
+        function buildHotspots() {
+            hot.replaceChildren();
+            addHotspot('Toggle television playback', scr.x, scr.y, scr.w, scr.h, togglePlay);
+            addHotspot('Eject or open DVD tray', layout.tray.x, layout.tray.y - 4, layout.tray.w, layout.tray.h + 12, eject);
+            addHotspot('Eject DVD', layout.eject.x - 14, layout.eject.y - 14, 28, 28, eject);
+            addHotspot('Play or pause DVD', layout.play.x - 14, layout.play.y - 14, 28, 28, togglePlay);
+            addHotspot('DVD power', layout.power.x - 14, layout.power.y - 14, 28, 28, togglePower);
+            layout.speakers.forEach((sp, i) => addHotspot((i === 0 ? 'Left' : 'Right') + ' speaker — mute or unmute', sp.box.x, sp.box.y, sp.box.w, sp.box.h, toggleMute));
+        }
+
+        function buildBookshelf() {
+            spinesEl.replaceChildren();
+            films.forEach((film) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'lf-ps5-spine';
+                btn.dataset.filmId = film.id;
+                btn.setAttribute('role', 'listitem');
+                btn.setAttribute('aria-label', film.title + ' — ' + film.sub);
+                btn.style.setProperty('--sp-bg', film.color);
+                btn.style.setProperty('--sp-light', film.light);
+                btn.style.setProperty('--sp-ink', film.ink);
+                btn.style.setProperty('--sp-h', film.h + 'px');
+                btn.style.setProperty('--sp-tilt', film.tilt);
+                btn.innerHTML = `<span class="lf-ps5-spine-text">${film.title}<span class="lf-ps5-spine-sub">${film.num}</span></span><span class="lf-ps5-disc-dot" aria-hidden="true"></span>`;
+
+                btn.addEventListener('mouseenter', () => setPreview(film));
+                btn.addEventListener('focus', () => setPreview(film));
+                btn.addEventListener('click', () => {
+                    setPreview(film);
+                    loadFilm(film);
+                });
+                spinesEl.appendChild(btn);
+            });
+            setPreview(films[0]);
+        }
+
+        function buildGrid() {
+            const grid = $('lfSrFilmGrid');
+            grid.replaceChildren();
+            films.forEach((film) => {
+                const card = document.createElement('div');
+                card.className = 'lf-sr-film-card';
+                card.dataset.filmId = film.id;
+
+                const main = document.createElement('button');
+                main.type = 'button';
+                main.className = 'lf-sr-card-main';
+                main.setAttribute('aria-label', 'Play ' + film.title);
+
+                const img = document.createElement('img');
+                img.className = 'lf-sr-artwork';
+                img.src = film.cover;
+                img.alt = film.title;
+                img.loading = 'lazy';
+                main.appendChild(img);
+
+                const info = document.createElement('div');
+                info.className = 'lf-sr-film-info';
+                info.innerHTML = `<span class="lf-sr-film-num">DISC ${film.num}</span><strong>${film.title}</strong><small>${film.sub}</small>`;
+                main.appendChild(info);
+                main.addEventListener('click', () => {
+                    setPreview(film);
+                    loadFilm(film);
+                });
+                card.appendChild(main);
+
+                const link = document.createElement('a');
+                link.className = 'lf-sr-card-album';
+                link.href = film.albumUrl;
+                link.textContent = 'Album';
+                card.appendChild(link);
+                grid.appendChild(card);
+            });
+        }
+
+        function syncTime() {
+            const t = current(), d = duration();
+            $('lfSrElapsed').textContent = fmtTime(t);
+            $('lfSrDuration').textContent = fmtTime(d);
+            if (document.activeElement !== $('lfSrSeek')) {
+                $('lfSrSeek').value = d ? Math.round(t / d * 1000) : 0;
+            }
+            $('lfSrSeek').disabled = !selected || !power || !d;
+        }
+
+        function syncUI() {
+            $('lfSrStatusText').textContent = !power ? 'Standby' : loadingDisc ? 'Loading disc' : playing ? 'Playing' : selected ? 'Paused' : trayTarget ? 'Tray open' : 'Ready';
+            $('lfSrStatus').classList.toggle('live', power);
+            $('lfSrNowLabel').textContent = selected ? 'LUNARO DISC ' + selected.num : 'DVD PLAYER';
+            $('lfSrNowTitle').textContent = selected ? selected.title : 'No disc loaded';
+            $('lfSrNowDetail').textContent = selected ? (loadingDisc ? 'Inserting disc…' : playing ? selected.sub : power ? 'Paused' : 'Powered off') : 'Choose a film from the shelf';
+
+            $('lfSrPlay').innerHTML = playing ? '<i class="fas fa-pause"></i>' : '<i class="fas fa-play"></i>';
+            $('lfSrPlay').setAttribute('aria-label', playing ? 'Pause' : 'Play');
+            $('lfSrPlay').title = playing ? 'Pause' : 'Play';
+            $('lfSrPower').setAttribute('aria-pressed', String(power));
+            $('lfSrMute').setAttribute('aria-pressed', String(muted));
+            $('lfSrVolumeIcon').className = muted ? 'fas fa-volume-xmark' : 'fas fa-volume-high';
+            $('lfSrDiscSymbol').classList.toggle('playing', playing);
+
+            document.querySelectorAll('.lf-sr-film-card').forEach((card) => {
+                card.classList.toggle('active', card.dataset.filmId === selected?.id);
+            });
+            document.querySelectorAll('.lf-ps5-spine').forEach((el) => {
+                el.classList.toggle('is-active', el.dataset.filmId === selected?.id);
+            });
+            if (previewFilm) {
+                const isCurrentPlaying = selected === previewFilm && playing;
+                previewCta.textContent = isCurrentPlaying ? 'Playing' : (selected === previewFilm ? 'Resume' : 'Play Film');
+            }
+            syncTime();
+        }
+
+        function ensureAudio() {
+            if (audioFailed) return;
+            if (audioContext) {
+                if (audioContext.state === 'suspended') audioContext.resume().catch(() => {});
+                return;
+            }
+            try {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) { audioFailed = true; return; }
+                audioContext = new AC();
+                analyser = audioContext.createAnalyser();
+                analyser.fftSize = 128;
+                audioData = new Uint8Array(analyser.frequencyBinCount);
+                const src = audioContext.createMediaElementSource(video);
+                src.connect(analyser);
+                analyser.connect(audioContext.destination);
+                audioContext.resume().catch(() => {});
+            } catch (_) {
+                audioFailed = true;
+            }
+        }
+
+        function pause() {
+            playing = false;
+            video.pause();
+            syncUI();
+        }
+
+        async function start() {
+            if (!selected) return;
+            power = true;
+            trayTarget = 0;
+            ensureAudio();
+            video.volume = vol;
+            video.muted = muted;
+            if (Number.isFinite(video.duration) && video.currentTime >= video.duration - 0.05) {
+                video.currentTime = 0;
+            }
+            try {
+                await video.play();
+                playing = !video.paused;
+            } catch (_) {
+                playing = false;
+                toast('Playback paused — tap Play to start with audio.');
+            }
+            syncUI();
+        }
+
+        function loadFilm(film) {
+            const id = ++transitionId;
+            pause();
+            power = true;
+            loadingDisc = true;
+            selected = film;
+            setPreview(film);
+            trayTarget = 1;
+            video.src = film.url;
+            video.load();
+            syncUI();
+            const finish = () => {
+                if (transitionId !== id) return;
+                trayTarget = 0;
+                loadingDisc = false;
+                start();
+            };
+            if (reduceMotion) { finish(); return; }
+            setTimeout(() => {
+                if (transitionId !== id) return;
+                trayTarget = 0;
+                setTimeout(finish, 260);
+            }, 520);
+        }
+
+        function togglePlay() {
+            if (loadingDisc) return;
+            if (!selected) { loadFilm(previewFilm || films[0]); return; }
+            if (playing) { pause(); return; }
+            start();
+        }
+
+        function togglePower() {
+            if (power) {
+                ++transitionId;
+                loadingDisc = false;
+                pause();
+                power = false;
+                trayTarget = 0;
+            } else {
+                power = true;
+                trayTarget = 0;
+            }
+            syncUI();
+        }
+
+        function eject() {
+            ++transitionId;
+            loadingDisc = false;
+            pause();
+            if (!selected && trayTarget) {
+                trayTarget = 0;
+                syncUI();
+                return;
+            }
+            power = true;
+            selected = null;
+            video.removeAttribute('src');
+            video.load();
+            trayTarget = 1;
+            syncUI();
+            toast('Tray open. Choose a disc from the shelf.');
+        }
+
+        function toggleMute() {
+            muted = !muted;
+            video.muted = muted;
+            syncUI();
+            toast(muted ? 'Speakers muted' : 'Speakers unmuted');
+        }
+
+        function changeFilm(step) {
+            let i = films.indexOf(selected);
+            i = i < 0 ? (step > 0 ? -1 : 0) : i;
+            loadFilm(films[(i + step + films.length) % films.length]);
+        }
+
+        previewBtn.addEventListener('click', () => {
+            if (!previewFilm) return;
+            if (selected === previewFilm) togglePlay();
+            else loadFilm(previewFilm);
         });
+
+        $('lfSrPlay').onclick = togglePlay;
+        $('lfSrPrev').onclick = () => changeFilm(-1);
+        $('lfSrNext').onclick = () => changeFilm(1);
+        $('lfSrPower').onclick = togglePower;
+        $('lfSrEject').onclick = eject;
+        $('lfSrMute').onclick = toggleMute;
+        $('lfSrSeek').addEventListener('input', () => {
+            if (!selected) return;
+            video.currentTime = Number($('lfSrSeek').value) / 1000 * duration();
+            syncTime();
+        });
+        $('lfSrVolume').addEventListener('input', () => {
+            vol = Number($('lfSrVolume').value) / 100;
+            video.volume = vol;
+            if (vol > 0 && muted) { muted = false; video.muted = false; }
+            syncUI();
+        });
+        $('lfSrFullRoom').addEventListener('click', async () => {
+            try {
+                if (document.fullscreenElement) await document.exitFullscreen();
+                else if ($('lfSrExperience').requestFullscreen) await $('lfSrExperience').requestFullscreen();
+                else toast('Full screen is not available in this browser.');
+            } catch (_) {
+                toast('Full screen is not available in this browser.');
+            }
+        });
+
+        video.addEventListener('ended', () => { playing = false; syncUI(); });
+        video.addEventListener('play', () => { playing = true; syncUI(); });
+        video.addEventListener('pause', () => { playing = false; syncUI(); });
+        video.addEventListener('loadedmetadata', syncTime);
+        video.addEventListener('error', () => {
+            if (selected) {
+                playing = false;
+                loadingDisc = false;
+                syncUI();
+                toast('This video could not be loaded right now. Try another disc.');
+            }
+        });
+
+        roomImg.onload = () => {
+            assetReady = true;
+            $('lfSrLoading').hidden = true;
+            resize();
+        };
+        roomImg.onerror = () => {
+            $('lfSrLoading').textContent = 'Screening room image could not be loaded. Refresh this page.';
+        };
+        roomImg.src = 'assets/Images/ivory-screening-room.jpg';
+
+        if (window.ResizeObserver) new ResizeObserver(resize).observe(stage);
+        else window.addEventListener('resize', resize);
+
+        buildHotspots();
+        buildBookshelf();
+        buildGrid();
+        syncUI();
+        resize();
+        requestAnimationFrame(paint);
     })();
 
     // Preserved non-intrusive image drag/context protection
@@ -856,6 +1593,6 @@ footer {
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-<script src="assets/Script/cinematic-3d.js" defer></script>
+<script src="assets/Script/cinematic-3d.js?v=12" defer></script>
 </body>
 </html>

@@ -3,15 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Lunaro Films — Corporate Photography, Brand Cinema &amp; Commercial Production">
+    <meta name="description" content="Lunaro Films — Corporate Photography, Brand Cinema &amp; Commercial Production — Coming Soon">
     <title>Lunaro Films | Corporate &amp; Brand Cinema</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="preconnect" href="https://res.cloudinary.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="icon" type="image/png" href="assets/lunaro_exact_icon.png">
-    <link rel="stylesheet" href="assets/Stylesheet/cinematic-3d.css">
+    <link rel="stylesheet" href="assets/Stylesheet/cinematic-3d.css?v=4">
     <style>
         :root {
             --gold: #c5a059;
@@ -79,27 +79,133 @@
             box-shadow: 0 32px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(210, 180, 140, 0.4);
         }
         .floating-video { width: 100%; height: 100%; object-fit: cover; display: block; }
-
-        .gallery { padding: 88px 5%; background: var(--light); }
-        .gallery-head { text-align: center; max-width: 700px; margin: 0 auto 38px; }
-        .gallery-head h2 { font-size: clamp(2.4rem, 4.4vw, 3.5rem); color: var(--dark); margin: 8px 0 10px; }
-        .gallery-head p { color: #5b554e; font-size: 0.95rem; }
-
-        .masonry { columns: 3 300px; column-gap: 20px; max-width: 1320px; margin: 0 auto; }
-        .masonry .photo-item { break-inside: avoid; margin-bottom: 20px; }
-
-        .films-section { background: var(--dark); color: #fff; padding: 84px 5%; }
-        .films-section h2 { text-align: center; color: var(--gold); font-size: clamp(2.3rem, 4.2vw, 3.4rem); margin-bottom: 12px; }
-        .video-grid {
-            max-width: 1240px; margin: 40px auto 0;
-            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px;
+        .coming-badge-overlay {
+            position: absolute; bottom: 16px; left: 16px;
+            padding: 7px 14px; border-radius: 999px;
+            background: rgba(16, 13, 10, 0.78); backdrop-filter: blur(8px);
+            border: 1px solid rgba(210, 180, 140, 0.55);
+            color: #f2e8dc; font-size: 0.66rem; font-weight: 700;
+            letter-spacing: 0.2em; text-transform: uppercase;
         }
-        .video-thumb i {
-            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
-            font-size: 3.4rem; color: rgba(253, 252, 248, 0.92);
-            text-shadow: 0 8px 24px rgba(0, 0, 0, 0.55); transition: transform 0.3s ease, color 0.3s ease;
+
+        .coming-section {
+            padding: 96px 5%;
+            background: var(--light);
+            display: flex;
+            justify-content: center;
         }
-        .video-card:hover .video-thumb i { transform: translate(-50%, -50%) scale(1.12); color: var(--gold); }
+        .coming-card {
+            position: relative;
+            width: 100%;
+            max-width: 880px;
+            padding: clamp(44px, 6vw, 76px) clamp(26px, 5vw, 64px);
+            text-align: center;
+            background: #f2e8dc;
+            border: 1px solid rgba(197, 160, 89, 0.45);
+            border-radius: 18px;
+            box-shadow: 0 26px 60px rgba(26, 22, 18, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+        }
+        .coming-card::before,
+        .coming-card::after {
+            content: "";
+            position: absolute;
+            width: 24px;
+            height: 24px;
+            border-color: rgba(197, 160, 89, 0.8);
+            border-style: solid;
+            pointer-events: none;
+        }
+        .coming-card::before { top: 18px; left: 18px; border-width: 2px 0 0 2px; }
+        .coming-card::after { bottom: 18px; right: 18px; border-width: 0 2px 2px 0; }
+
+        .coming-icon {
+            width: 62px; height: 62px; margin: 0 auto 22px;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(197, 160, 89, 0.16);
+            border: 1px solid rgba(197, 160, 89, 0.55);
+            color: #9e7b36; font-size: 1.45rem;
+        }
+        .coming-script {
+            display: block;
+            font-family: 'Pinyon Script', cursive;
+            font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+            color: #9e7b36;
+            margin: 6px 0 2px;
+            line-height: 1.1;
+        }
+        .coming-card h2 {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(2.4rem, 5vw, 3.8rem);
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 16px;
+        }
+        .coming-card p {
+            max-width: 580px;
+            margin: 0 auto 28px;
+            color: #4a453e;
+            font-size: 0.98rem;
+            line-height: 1.8;
+        }
+        .camera-meta {
+            display: inline-flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px 22px;
+            padding: 10px 22px;
+            margin-bottom: 34px;
+            border-radius: 999px;
+            background: rgba(253, 252, 248, 0.72);
+            border: 1px solid rgba(197, 160, 89, 0.35);
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #6b5632;
+        }
+        .coming-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 14px;
+        }
+        .coming-btn-primary,
+        .coming-btn-secondary {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 13px 28px; border-radius: 999px;
+            text-decoration: none; font-size: 0.74rem; font-weight: 700;
+            letter-spacing: 0.16em; text-transform: uppercase;
+            transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, color 0.22s ease;
+        }
+        .coming-btn-primary {
+            background: linear-gradient(180deg, #e5cca6 0%, #c5a059 100%);
+            color: #14110d;
+            border: 1px solid #ecd8b8;
+            box-shadow: 0 4px 0 #8f6f36, 0 12px 24px rgba(138, 106, 52, 0.25);
+        }
+        .coming-btn-primary:hover { transform: translateY(-2px); }
+        .coming-btn-secondary {
+            background: #1a1a1a;
+            color: #fdfcf8;
+            border: 1px solid rgba(210, 180, 140, 0.45);
+            box-shadow: 0 4px 0 #0a0a0a, 0 10px 22px rgba(0, 0, 0, 0.16);
+        }
+        .coming-btn-secondary:hover { transform: translateY(-2px); background: #2b2722; }
+
+        .films-section { background: var(--dark); color: #fff; padding: 84px 5%; text-align: center; }
+        .films-section h2 { color: var(--gold); font-size: clamp(2.2rem, 4vw, 3.2rem); margin: 8px 0 14px; }
+        .films-coming-box {
+            max-width: 680px; margin: 28px auto 0;
+            padding: 36px 28px; border-radius: 14px;
+            border: 1px dashed rgba(210, 180, 140, 0.45);
+            background: rgba(253, 252, 248, 0.04);
+            color: #e8dcc8;
+        }
+        .films-coming-box i {
+            font-size: 2rem; color: var(--gold); margin-bottom: 12px; display: block;
+        }
+        .films-coming-box p { font-size: 0.94rem; line-height: 1.7; opacity: 0.9; }
 
         footer {
             background: #12100e; color: #f2e8dc; text-align: center; padding: 54px 20px;
@@ -131,7 +237,7 @@
         <div class="hero-text">
             <span class="lf-eyebrow" style="color: var(--lf-champagne);">Commercial Production</span>
             <h1>Brand Cinema</h1>
-            <p>Commercials &amp; Corporate Stories</p>
+            <p>In the Darkroom &bull; Coming Soon</p>
         </div>
 
         <div class="hero-video-section">
@@ -140,18 +246,37 @@
                      src="https://res.cloudinary.com/dgt2qa9fm/image/upload/f_auto,q_auto,w_1200/v1783887498/Corporate_zmc1ds.jpg"
                      alt="Lunaro Films Corporate &amp; Brand Cinema"
                      fetchpriority="high">
+                <span class="coming-badge-overlay"><i class="fas fa-camera" style="margin-right:6px;"></i> Curating Soon</span>
             </div>
         </div>
     </div>
 </section>
 
-<section class="gallery">
-    <div class="gallery-head">
+<section class="coming-section">
+    <div class="coming-card">
+        <div class="coming-icon" aria-hidden="true">
+            <i class="fas fa-aperture fa-camera-retro"></i>
+        </div>
         <span class="lf-eyebrow">Editorial &amp; Commercial</span>
-        <h2 data-reveal>The Gallery</h2>
-        <p>Executive events, architectural spaces, and commercial storytelling delivered with agency precision.</p>
+        <span class="coming-script">Developing Every Frame</span>
+        <h2>Coming Soon</h2>
+        <p>Our corporate and brand portfolio is currently in the darkroom — being selected, toned, and color-graded frame by frame. From executive portraits to commercial campaigns, our newest frames will be unveiled here soon.</p>
+
+        <div class="camera-meta" aria-label="Production status">
+            <span><i class="fas fa-circle-dot" style="margin-right:6px;color:#c5a059;"></i>In The Darkroom</span>
+            <span>RAW Curation</span>
+            <span>Color Grading</span>
+        </div>
+
+        <div class="coming-actions">
+            <a href="Book/book.html" class="coming-btn-primary">
+                <i class="fas fa-calendar-check" aria-hidden="true"></i> Book a Brand Shoot
+            </a>
+            <a href="https://wa.me/919558120427" target="_blank" rel="noopener noreferrer" class="coming-btn-secondary">
+                <i class="fab fa-whatsapp" aria-hidden="true"></i> Direct Inquiry
+            </a>
+        </div>
     </div>
-    <div class="masonry" id="gallery"></div>
 </section>
 
 <section class="films-section">
@@ -159,7 +284,10 @@
         <span class="lf-eyebrow" style="color: var(--lf-champagne);">Production Showcase</span>
         <h2 data-reveal>Cinematic Films</h2>
     </div>
-    <div class="video-grid" id="videos"></div>
+    <div class="films-coming-box">
+        <i class="fas fa-film" aria-hidden="true"></i>
+        <p><strong>First Cut in Progress</strong> — Our corporate showreel and brand films are in the editing suite and will premiere here soon. Reach out for private portfolio previews or commercial bookings.</p>
+    </div>
 </section>
 
 <footer>
@@ -181,57 +309,8 @@
     </a>
 </div>
 
-
-<div id="lightbox">
-    <button id="prevBtn" class="lf-lb-btn" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
-    <img id="lightImg" alt="Corporate film still">
-    <button id="nextBtn" class="lf-lb-btn" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
-    <button class="lf-lb-close" aria-label="Close">&times;</button>
-</div>
-
-<script src="assets/Script/photo-manifest.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="assets/Script/cinematic-3d.js" defer></script>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-    var corporateImages = [
-        "https://res.cloudinary.com/dgt2qa9fm/image/upload/v1783887498/Corporate_zmc1ds.jpg",
-        "https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?fm=jpg&q=80&w=1200&auto=format&fit=crop",
-        "https://images.pexels.com/photos/29043650/pexels-photo-29043650.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200",
-        "https://images.unsplash.com/photo-1730134322176-862f1cf9bc9f?fm=jpg&q=80&w=1200&auto=format&fit=crop",
-        "https://images.pexels.com/photos/31129059/pexels-photo-31129059.jpeg?cs=srgb&dl=pexels-kerim-isazade-2148708032-31129059.jpg&fm=jpg",
-        "https://images.pexels.com/photos/19224453/pexels-photo-19224453/free-photo-of-professional-filming-equipment.jpeg",
-        "https://images.pexels.com/photos/31737860/pexels-photo-31737860/free-photo-of-modern-luxury-house-at-night-with-lights.jpeg?cs=tinysrgb&dpr=1&w=500"
-    ];
-
-    if (window.LunaroGallery) {
-        window.LunaroGallery.mount({
-            containerId: 'gallery',
-            pageSize: 12,
-            albums: [
-                { id: 'corporate', shortLabel: 'Corporate', title: 'Brand & Corporate Cinema', accent: 'Commercial Portfolio', images: corporateImages }
-            ]
-        });
-    }
-
-    var vids = [
-        { link: "https://www.instagram.com/lunarofilms?igsh=MXI1eGE0OXZubGg5bw==", thumb: "https://images.unsplash.com/photo-1632187981988-40f3cbaeef5e?fm=jpg&q=80&w=1200&auto=format&fit=crop", label: "Brand Film I" },
-        { link: "https://www.instagram.com/lunarofilms?igsh=MXI1eGE0OXZubGg5bw==", thumb: "https://images.pexels.com/photos/29043650/pexels-photo-29043650.jpeg?auto=compress&cs=tinysrgb&h=627&fit=crop&w=1200", label: "Brand Film II" },
-        { link: "https://www.instagram.com/lunarofilms?igsh=MXI1eGE0OXZubGg5bw==", thumb: "https://images.unsplash.com/photo-1730134322176-862f1cf9bc9f?fm=jpg&q=80&w=1200&auto=format&fit=crop", label: "Brand Film III" }
-    ];
-    var videoDiv = document.getElementById('videos');
-    vids.forEach(function (v) {
-        var card = document.createElement('a');
-        card.className = 'video-card';
-        card.href = v.link;
-        card.target = '_blank';
-        card.rel = 'noopener noreferrer';
-        card.setAttribute('aria-label', 'Watch ' + v.label);
-        card.innerHTML = '<div class="video-thumb"><img src="' + v.thumb + '" alt="' + v.label + '" loading="lazy" draggable="false"><i class="fas fa-play-circle"></i></div>';
-        videoDiv.appendChild(card);
-    });
-});
-</script>
+<script src="assets/Script/cinematic-3d.js?v=4" defer></script>
 </body>
 </html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed — Lunaro Films</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="../assets/lunaro_exact_icon.png">
+    <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+    <header class="bk-topbar">
+        <a href="../index.html" class="bk-back"><i class="fas fa-arrow-left"></i> Home</a>
+        <a href="../index.html" class="bk-brand">
+            <img src="https://res.cloudinary.com/dgt2qa9fm/image/upload/v1783886823/logo-dark_iitq5w.png" alt="Lunaro Films">
+            <span class="bk-brand-name">Lunaro Films</span>
+        </a>
+    </header>
+
+    <main class="bk-main">
+        <div class="bk-status-wrap">
+            <section class="bk-status-card" aria-label="Booking Confirmed">
+                <div class="bk-status-icon confirmed"><i class="fas fa-check"></i></div>
+                <span class="bk-badge confirmed">Status: Confirmed &amp; Reserved</span>
+                <span class="bk-script">It’s Official</span>
+                <h1 class="bk-title" style="font-size:clamp(2rem,4vw,2.9rem);">Booking Confirmed</h1>
+                <p class="bk-lead" style="margin:0 auto;max-width:520px;">
+                    Your date is officially locked on the Lunaro Films calendar. No other booking will be accepted for this day.
+                </p>
+
+                <div class="bk-summary" id="bkSummary"></div>
+
+                <div class="bk-actions">
+                    <a class="bk-btn primary" id="bkGcalBtn" href="#" target="_blank" rel="noopener">
+                        <i class="fab fa-google"></i> Add to Google Calendar
+                    </a>
+                    <button type="button" class="bk-btn" id="bkIcsBtn">
+                        <i class="fas fa-calendar-plus"></i> Download .ICS
+                    </button>
+                    <a class="bk-btn" href="../index.html">
+                        <i class="fas fa-home"></i> Back to Website
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="booking-config.js"></script>
+    <script>
+        (function () {
+            const LB = window.LunaroBooking;
+            const b = Object.assign(LB.getQueryBooking(), { status: 'CONFIRMED' });
+            const sum = document.getElementById('bkSummary');
+            const rows = [
+                ['Booking ID', b.id || '—'],
+                ['Status', 'CONFIRMED & LOCKED'],
+                ['Client Name', b.name || '—'],
+                ['Date & Time', `${LB.formatDisplayDate(b.date)} · ${LB.formatDisplayTime(b.time)}`],
+                ['Service', b.service || '—'],
+                ['Venue', b.venue || '—']
+            ];
+            sum.innerHTML = rows.map(([k, v]) =>
+                `<div class="bk-summary-row"><span>${k}</span><strong>${String(v).replace(/[<>&]/g, '')}</strong></div>`
+            ).join('');
+            document.getElementById('bkGcalBtn').href = LB.getGoogleCalendarUrl(b);
+            document.getElementById('bkIcsBtn').addEventListener('click', () => LB.downloadICS(b));
+        })();
+    </script>
+</body>
+</html>

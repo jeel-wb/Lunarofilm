@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Date Unavailable — Lunaro Films</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="../assets/lunaro_exact_icon.png">
+    <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+    <header class="bk-topbar">
+        <a href="book.html" class="bk-back"><i class="fas fa-arrow-left"></i> Choose Date</a>
+        <a href="../index.html" class="bk-brand">
+            <img src="https://res.cloudinary.com/dgt2qa9fm/image/upload/v1783886823/logo-dark_iitq5w.png" alt="Lunaro Films">
+            <span class="bk-brand-name">Lunaro Films</span>
+        </a>
+    </header>
+
+    <main class="bk-main">
+        <div class="bk-status-wrap">
+            <section class="bk-status-card" aria-label="Date Already Booked">
+                <div class="bk-status-icon unavailable"><i class="fas fa-calendar-xmark"></i></div>
+                <span class="bk-badge unavailable">Date Already Booked</span>
+                <span class="bk-script">Unavailable</span>
+                <h1 class="bk-title" style="font-size:clamp(2rem,4vw,2.9rem);">This Date Is Reserved</h1>
+                <p class="bk-lead" style="margin:0 auto;max-width:520px;">
+                    <strong id="bkBlockedDate">The selected date</strong> is already confirmed for another celebration. Please choose a different date or call our studio directly to check backup team availability.
+                </p>
+
+                <div class="bk-actions">
+                    <a class="bk-btn primary" href="book.html">
+                        <i class="fas fa-calendar-days"></i> Pick Another Date
+                    </a>
+                    <a class="bk-btn whatsapp" href="https://wa.me/919558120427" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i> Call / WhatsApp Studio
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="booking-config.js"></script>
+    <script>
+        (function () {
+            const p = new URLSearchParams(window.location.search);
+            const d = p.get('date');
+            if (d) document.getElementById('bkBlockedDate').textContent = window.LunaroBooking.formatDisplayDate(d);
+        })();
+    </script>
+</body>
+</html>

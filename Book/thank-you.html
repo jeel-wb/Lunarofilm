@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You — Lunaro Films</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="icon" type="image/png" href="../assets/lunaro_exact_icon.png">
+    <link rel="stylesheet" href="booking.css">
+</head>
+<body>
+    <header class="bk-topbar">
+        <a href="../index.html" class="bk-back"><i class="fas fa-arrow-left"></i> Home</a>
+        <a href="../index.html" class="bk-brand">
+            <img src="https://res.cloudinary.com/dgt2qa9fm/image/upload/v1783886823/logo-dark_iitq5w.png" alt="Lunaro Films">
+            <span class="bk-brand-name">Lunaro Films</span>
+        </a>
+    </header>
+
+    <main class="bk-main">
+        <div class="bk-status-wrap">
+            <section class="bk-status-card" aria-label="Booking Request Received">
+                <div class="bk-status-icon pending"><i class="fas fa-hourglass-half"></i></div>
+                <span class="bk-badge pending">Request Received &bull; Pending Approval</span>
+                <span class="bk-script">Thank You</span>
+                <h1 class="bk-title" style="font-size:clamp(2rem,4vw,2.9rem);">Your Date Is On Hold</h1>
+                <p class="bk-lead" style="margin:0 auto;max-width:520px;">
+                    We have received your booking request and sent the details to our studio team. Your date is currently marked <strong>Pending</strong> until our team confirms it via email or phone.
+                </p>
+
+                <div class="bk-summary" id="bkSummary"></div>
+
+                <div class="bk-actions">
+                    <a class="bk-btn primary" id="bkGcalBtn" href="#" target="_blank" rel="noopener">
+                        <i class="fab fa-google"></i> Add to Google Calendar
+                    </a>
+                    <button type="button" class="bk-btn" id="bkIcsBtn">
+                        <i class="fas fa-calendar-plus"></i> Download .ICS
+                    </button>
+                    <a class="bk-btn" id="bkPendingBtn" href="pending.html">
+                        <i class="fas fa-clock"></i> View Pending Status
+                    </a>
+                    <a class="bk-btn whatsapp" id="bkWaBtn" href="#" target="_blank" rel="noopener">
+                        <i class="fab fa-whatsapp"></i> WhatsApp Studio
+                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="booking-config.js"></script>
+    <script>
+        (function () {
+            const LB = window.LunaroBooking;
+            const b = LB.getQueryBooking();
+            const sum = document.getElementById('bkSummary');
+            const rows = [
+                ['Booking ID', b.id || 'Pending assignment'],
+                ['Status', b.status || 'PENDING'],
+                ['Client Name', b.name || '—'],
+                ['Email', b.email || '—'],
+                ['Phone', b.mobile || '—'],
+                ['Event Date', LB.formatDisplayDate(b.date)],
+                ['Preferred Time', LB.formatDisplayTime(b.time)],
+                ['Service', b.service || '—'],
+                ['Venue / City', b.venue || '—']
+            ];
+            sum.innerHTML = rows.map(([k, v]) =>
+                `<div class="bk-summary-row"><span>${k}</span><strong>${String(v).replace(/[<>&]/g, '')}</strong></div>`
+            ).join('');
+
+            document.getElementById('bkGcalBtn').href = LB.getGoogleCalendarUrl(b);
+            document.getElementById('bkIcsBtn').addEventListener('click', () => LB.downloadICS(b));
+            if (b.id) document.getElementById('bkPendingBtn').href = 'pending.html?id=' + encodeURIComponent(b.id);
+
+            const waText = `Hello Lunaro Films! I just submitted a booking request.\nBooking ID: ${b.id}\nName: ${b.name}\nDate: ${b.date}\nService: ${b.service}`;
+            document.getElementById('bkWaBtn').href = `https://wa.me/${LB.CONFIG.STUDIO_WHATSAPP}?text=${encodeURIComponent(waText)}`;
+        })();
+    </script>
+</body>
+</html>

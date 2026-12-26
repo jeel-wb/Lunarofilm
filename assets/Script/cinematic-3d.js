@@ -628,6 +628,9 @@
                     '<div class="lf-album-banner-meta">' + album.images.length + ' Photographs &bull; ' + (album.accent || 'Curated Gallery') + '</div>';
             }
             renderChunk();
+            if (typeof config.onSelect === 'function') {
+                config.onSelect(album);
+            }
         }
 
         if (tabsEl && config.albums.length > 1) {

@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="icon" type="image/png" href="assets/lunaro_exact_icon.png">
-    <link rel="stylesheet" href="assets/Stylesheet/cinematic-3d.css">
+    <link rel="stylesheet" href="assets/Stylesheet/cinematic-3d.css?v=4">
     <style>
         :root {
             --gold: #c5a059;
@@ -134,6 +134,10 @@
     <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> BACK</a>
 </nav>
 
+<div class="lf-top-section-nav" aria-label="Pre-Wedding Sections">
+    <div class="lf-album-tabs" id="albumTabs" role="tablist" aria-label="Pre-Wedding Collections"></div>
+</div>
+
 <a href="Book/book.html" class="book-now-btn">BOOK NOW</a>
 
 <section class="hero" id="hero">
@@ -158,22 +162,18 @@
                     </div>
                 </div>
 
-                <div class="lf-teaser-thumbs" id="preweddingTeaserSwitcher" role="tablist" aria-label="Select Pre-Wedding Teaser">
-                    <button type="button" class="lf-teaser-thumb is-active" data-src="https://res.cloudinary.com/dgt2qa9fm/video/upload/v1796931921/Reel_-_1_fkxbj9.mp4" role="tab" aria-selected="true" aria-label="Pre-Wedding Teaser 1">
+                <div class="lf-teaser-thumbs" id="preweddingTeaserSwitcher" data-visible-count="2" role="tablist" aria-label="Select Pre-Wedding Teaser">
+                    <button type="button" class="lf-teaser-thumb is-active" data-group="prewedding" data-src="https://res.cloudinary.com/dgt2qa9fm/video/upload/v1796931921/Reel_-_1_fkxbj9.mp4" role="tab" aria-selected="true" aria-label="Pre-Wedding Teaser 1">
                         <img src="https://res.cloudinary.com/dgt2qa9fm/video/upload/so_2,f_jpg,q_auto,w_320/v1796931921/Reel_-_1_fkxbj9.jpg" alt="Teaser 01" loading="eager">
                         <span class="lf-teaser-badge">01</span>
                     </button>
-                    <button type="button" class="lf-teaser-thumb" data-src="https://res.cloudinary.com/dgt2qa9fm/video/upload/v1796931934/Vikash_Rinkal_Teaser_tuw0fc.mp4" role="tab" aria-selected="false" aria-label="Pre-Wedding Teaser 2">
-                        <img src="https://res.cloudinary.com/dgt2qa9fm/video/upload/so_2,f_jpg,q_auto,w_320/v1796931934/Vikash_Rinkal_Teaser_tuw0fc.jpg" alt="Teaser 02" loading="lazy">
+                    <button type="button" class="lf-teaser-thumb" data-group="prewedding" data-src="https://res.cloudinary.com/dgt2qa9fm/video/upload/v1796931945/Vikash_Rinkal_Pre_Wedding_c909de.mp4" role="tab" aria-selected="false" aria-label="Pre-Wedding Teaser 2">
+                        <img src="https://res.cloudinary.com/dgt2qa9fm/video/upload/so_2,f_jpg,q_auto,w_320/v1796931945/Vikash_Rinkal_Pre_Wedding_c909de.jpg" alt="Teaser 02" loading="lazy">
                         <span class="lf-teaser-badge">02</span>
                     </button>
-                    <button type="button" class="lf-teaser-thumb" data-src="https://res.cloudinary.com/dgt2qa9fm/video/upload/v1796931945/Vikash_Rinkal_Pre_Wedding_c909de.mp4" role="tab" aria-selected="false" aria-label="Pre-Wedding Teaser 3">
-                        <img src="https://res.cloudinary.com/dgt2qa9fm/video/upload/so_2,f_jpg,q_auto,w_320/v1796931945/Vikash_Rinkal_Pre_Wedding_c909de.jpg" alt="Teaser 03" loading="lazy">
-                        <span class="lf-teaser-badge">03</span>
-                    </button>
-                    <button type="button" class="lf-teaser-thumb" data-src="https://res.cloudinary.com/dgt2qa9fm/video/upload/v1780817082/Back_cy8hyj.mp4" role="tab" aria-selected="false" aria-label="Pre-Wedding Teaser 4">
+                    <button type="button" class="lf-teaser-thumb" data-group="prewedding-archive" data-src="https://res.cloudinary.com/dgt2qa9fm/video/upload/v1780817082/Back_cy8hyj.mp4" role="tab" aria-selected="false" aria-label="Pre-Wedding Archive Teaser" hidden>
                         <img src="https://res.cloudinary.com/dgt2qa9fm/video/upload/so_2,f_jpg,q_auto,w_320/v1780817082/Back_cy8hyj.jpg" alt="Teaser 04" loading="lazy">
-                        <span class="lf-teaser-badge">04</span>
+                        <span class="lf-teaser-badge">01</span>
                     </button>
                 </div>
             </div>
@@ -188,7 +188,6 @@
         <p>Intimate pre-wedding editorials crafted in natural light, movement, and quiet emotion.</p>
     </div>
 
-    <div class="lf-album-tabs" id="albumTabs" role="tablist" aria-label="Pre-Wedding Collections"></div>
     <div class="lf-album-banner" id="albumBanner"></div>
     <div class="masonry" id="gallery"></div>
     <div class="lf-load-more-wrap" id="loadMoreWrap"></div>
@@ -232,7 +231,7 @@
 <script src="assets/Script/photo-manifest.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="assets/Script/cinematic-3d.js" defer></script>
+<script src="assets/Script/cinematic-3d.js?v=4" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     var teaserCard = document.getElementById('teaserCard');
@@ -264,7 +263,51 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
+    var teaserSwitcher = document.getElementById('preweddingTeaserSwitcher');
     var teaserBtns = document.querySelectorAll('#preweddingTeaserSwitcher .lf-teaser-thumb');
+    var currentHeroSrc = teaserVideo ? (teaserVideo.currentSrc || (teaserVideo.querySelector('source') ? teaserVideo.querySelector('source').getAttribute('src') : '')) : '';
+
+    function playHeroTeaser(btn) {
+        if (!btn || !teaserVideo) return;
+        var newSrc = btn.getAttribute('data-src');
+        if (!newSrc) return;
+
+        teaserBtns.forEach(function (b) {
+            var active = b === btn;
+            b.classList.toggle('is-active', active);
+            b.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+
+        if (currentHeroSrc !== newSrc) {
+            currentHeroSrc = newSrc;
+            teaserVideo.src = newSrc;
+            teaserVideo.muted = false;
+            teaserVideo.volume = 1.0;
+            teaserVideo.load();
+            teaserVideo.play().catch(function () {
+                teaserVideo.muted = true;
+                teaserVideo.play().catch(function () {});
+            });
+        }
+        if (teaserCard) teaserCard.classList.remove('paused');
+        if (playPauseIndicator) playPauseIndicator.innerHTML = '<i class="fas fa-pause"></i>';
+    }
+
+    function syncTeasersForAlbum(albumId) {
+        var visible = [];
+        teaserBtns.forEach(function (btn) {
+            var show = btn.getAttribute('data-group') === albumId;
+            btn.hidden = !show;
+            if (show) visible.push(btn);
+        });
+        if (teaserSwitcher) {
+            teaserSwitcher.setAttribute('data-visible-count', String(visible.length));
+        }
+        if (visible.length > 0) {
+            playHeroTeaser(visible[0]);
+        }
+    }
+
     startUnmutedHero(teaserVideo, null);
 
     if (teaserCard && teaserVideo) {
@@ -287,23 +330,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     teaserBtns.forEach(function (btn) {
         btn.addEventListener('click', function () {
-            var newSrc = btn.getAttribute('data-src');
-            if (!newSrc || !teaserVideo) return;
-
-            teaserBtns.forEach(function (b) {
-                var active = b === btn;
-                b.classList.toggle('is-active', active);
-                b.setAttribute('aria-selected', active ? 'true' : 'false');
-            });
-
-            teaserVideo.src = newSrc;
-            teaserVideo.muted = false;
-            teaserVideo.volume = 1.0;
-            teaserVideo.load();
-            teaserVideo.play().catch(function () {});
-
-            if (teaserCard) teaserCard.classList.remove('paused');
-            if (playPauseIndicator) playPauseIndicator.innerHTML = '<i class="fas fa-pause"></i>';
+            playHeroTeaser(btn);
         });
     });
 
@@ -318,7 +345,10 @@ document.addEventListener('DOMContentLoaded', function () {
             albums: [
                 { id: 'prewedding', shortLabel: 'Latest Pre-Wedding', title: 'Pre-Wedding Stories', script: 'Love in Motion', accent: 'Featured Series', images: c.prewedding.images },
                 { id: 'prewedding-archive', shortLabel: 'Signature Archive', title: 'Pre-Wedding Archive', script: 'Timeless Moments', accent: 'Editorial Classics', images: c.preweddingArchive.images }
-            ]
+            ],
+            onSelect: function (album) {
+                syncTeasersForAlbum(album.id);
+            }
         });
     }
 

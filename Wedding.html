@@ -11,7 +11,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Manrope:wght@300;400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="icon" type="image/png" href="assets/lunaro_exact_icon.png">
-    <link rel="stylesheet" href="assets/Stylesheet/cinematic-3d.css">
+    <link rel="stylesheet" href="assets/Stylesheet/cinematic-3d.css?v=3">
     <style>
         :root {
             --gold: #c5a059;
@@ -143,6 +143,16 @@
     <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> BACK</a>
 </nav>
 
+<div class="lf-top-section-nav" aria-label="Wedding Sections">
+    <div class="lf-album-tabs" id="topFolderTabs" role="tablist" aria-label="Wedding Folders">
+        <button type="button" class="lf-album-tab is-folder is-active" id="mohitAlphaFolderBtn" role="tab" aria-selected="true" aria-controls="mohitAlphaPanel">
+            <i class="fas fa-folder-open" aria-hidden="true"></i>
+            <span>Mohit &amp; Alpha</span>
+        </button>
+        <div id="albumTabs" style="display:contents;"></div>
+    </div>
+</div>
+
 <a href="Book/book.html" class="book-now-btn">BOOK YOUR STORY</a>
 
 <section class="hero">
@@ -159,7 +169,7 @@
         <div class="hero-video-section">
             <div class="video-card-3d" id="teaserCard">
                 <video class="floating-video" id="teaserVideo" autoplay loop playsinline disablePictureInPicture controlsList="nodownload nofullscreen noplaybackrate">
-                    <source src="https://res.cloudinary.com/dgt2qa9fm/video/upload/v1783858187/Groom_Teaser_nmuyfb.mp4" type="video/mp4">
+                    <source src="https://res.cloudinary.com/dgt2qa9fm/video/upload/a_270,q_auto/v1796931928/Carnival_Reel_Verticale_1_pgvlbe.mp4" type="video/mp4">
                 </video>
                 <div class="play-pause-indicator" id="playPauseIndicator">
                     <i class="fas fa-pause"></i>
@@ -177,51 +187,18 @@
         <p>Select a wedding collection or open the Mohit &amp; Alpha folder to explore their film and celebration chapters.</p>
     </div>
 
-    <!-- Top Folder Navigation Bar -->
-    <div class="lf-album-tabs" id="topFolderTabs" role="tablist" aria-label="Wedding Folders">
-        <div id="albumTabs" style="display:contents;"></div>
-        <button type="button" class="lf-album-tab is-folder" id="mohitAlphaFolderBtn" role="tab" aria-selected="false" aria-controls="mohitAlphaPanel">
-            <i class="fas fa-folder-open" aria-hidden="true"></i>
-            <span>Mohit &amp; Alpha</span>
-            
-        </button>
-    </div>
-
     <!-- Standard Wedding Collections Panel -->
-    <div id="standardGalleryPanel">
+    <div id="standardGalleryPanel" hidden>
         <div class="lf-album-banner" id="albumBanner"></div>
         <div class="masonry" id="gallery"></div>
         <div class="lf-load-more-wrap" id="loadMoreWrap"></div>
     </div>
 
-    <!-- Mohit & Alpha Folder Panel (Opens on click of top Mohit & Alpha folder) -->
-    <div class="lf-couple-panel" id="mohitAlphaPanel" hidden aria-label="Mohit and Alpha Wedding Story">
-        <div class="lf-couple-intro">
-            <div>
-                <div class="lf-story-video-card">
-                    <video
-                        id="mohitAlphaVideo"
-                        class="lf-story-video"
-                        controls
-                        playsinline
-                        preload="metadata"
-                        poster="https://res.cloudinary.com/dgt2qa9fm/video/upload/a_270,so_1,f_jpg,q_auto,w_900/v1796931928/Carnival_Reel_Verticale_1_pgvlbe.jpg">
-                        <source src="https://res.cloudinary.com/dgt2qa9fm/video/upload/a_270,q_auto/v1796931928/Carnival_Reel_Verticale_1_pgvlbe.mp4" type="video/mp4">
-                    </video>
-                </div>
-                <div class="lf-story-video-bar">
-                    <button type="button" class="lf-sound-pill" id="mohitSoundToggle">
-                        <i class="fas fa-volume-up" aria-hidden="true"></i>
-                        <span>Play Film With Sound</span>
-                    </button>
-                    <span class="lf-story-video-note">Mohit &amp; Alpha &bull; Carnival Reel</span>
-                </div>
-            </div>
-
-            <div class="lf-couple-heading">
-                <span class="lf-eyebrow">Featured Couple Folder</span>
-                <span class="lf-script" style="font-size: clamp(2.8rem, 4.8vw, 4.2rem); margin-top: 10px;">Mohit &amp; Alpha</span>
-            </div>
+    <!-- Mohit & Alpha Folder Panel (First & Default Active) -->
+    <div class="lf-couple-panel" id="mohitAlphaPanel" aria-label="Mohit and Alpha Wedding Story">
+        <div class="lf-couple-heading" style="text-align:center; margin-bottom: 26px;">
+            <span class="lf-eyebrow">Featured Couple Folder</span>
+            <span class="lf-script" style="display:block; font-size: clamp(2.8rem, 5vw, 4.4rem); margin-top: 8px;">Mohit &amp; Alpha</span>
         </div>
 
         <div class="lf-album-tabs" id="mohitAlphaTabs" role="tablist" aria-label="Mohit and Alpha Chapters"></div>
@@ -269,7 +246,7 @@
 <script src="assets/Script/photo-manifest.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-<script src="assets/Script/cinematic-3d.js" defer></script>
+<script src="assets/Script/cinematic-3d.js?v=3" defer></script>
 <script>
 document.addEventListener('DOMContentLoaded', function () {
     // Hero video tap/click toggle — syncs foreground & background video together
@@ -300,6 +277,30 @@ document.addEventListener('DOMContentLoaded', function () {
                 document.addEventListener('keydown', unlockAudio, { once: true });
             });
         }
+    }
+
+    var currentHeroSrc = teaserVideo ? (teaserVideo.currentSrc || (teaserVideo.querySelector('source') ? teaserVideo.querySelector('source').getAttribute('src') : '')) : '';
+    var WEDDING_HERO_VIDEOS = {
+        'mohit-alpha': 'https://res.cloudinary.com/dgt2qa9fm/video/upload/a_270,q_auto/v1796931928/Carnival_Reel_Verticale_1_pgvlbe.mp4',
+        'collection-1': 'https://res.cloudinary.com/dgt2qa9fm/video/upload/v1783858187/Groom_Teaser_nmuyfb.mp4',
+        'vikas-rinkal': 'https://res.cloudinary.com/dgt2qa9fm/video/upload/v1796931934/Vikash_Rinkal_Teaser_tuw0fc.mp4'
+    };
+
+    function switchWeddingHeroVideo(sectionId) {
+        if (!teaserVideo) return;
+        var newSrc = WEDDING_HERO_VIDEOS[sectionId] || WEDDING_HERO_VIDEOS['mohit-alpha'];
+        if (!newSrc || currentHeroSrc === newSrc) return;
+        currentHeroSrc = newSrc;
+        teaserVideo.src = newSrc;
+        teaserVideo.muted = false;
+        teaserVideo.volume = 1.0;
+        teaserVideo.load();
+        teaserVideo.play().catch(function () {
+            teaserVideo.muted = true;
+            teaserVideo.play().catch(function () {});
+        });
+        if (teaserCard) teaserCard.classList.remove('paused');
+        if (playPauseIndicator) playPauseIndicator.innerHTML = '<i class="fas fa-pause"></i>';
     }
 
     startUnmutedHero(teaserVideo, null);
@@ -376,6 +377,10 @@ document.addEventListener('DOMContentLoaded', function () {
             mohitFolderBtn.classList.add('is-active');
             mohitFolderBtn.setAttribute('aria-selected', 'true');
         }
+        if (mohitVideo && !mohitVideo.paused) {
+            mohitVideo.pause();
+        }
+        switchWeddingHeroVideo('mohit-alpha');
     }
 
     function closeMohitAlphaFolder() {
@@ -393,7 +398,9 @@ document.addEventListener('DOMContentLoaded', function () {
     if (window.LUNARO_PHOTOS && window.LunaroGallery) {
         var c = window.LUNARO_PHOTOS.collections;
 
-        // 1. Standard Wedding Collections Gallery
+        var standardMountedReady = false;
+
+        // 1. Standard Wedding Collections Gallery (Collection I & Vikas & Rinkal)
         window.LunaroGallery.mount({
             containerId: 'gallery',
             tabsId: 'albumTabs',
@@ -401,20 +408,19 @@ document.addEventListener('DOMContentLoaded', function () {
             loadMoreId: 'loadMoreWrap',
             pageSize: 18,
             albums: [
-                { id: 'collection-2', shortLabel: 'Wedding Collection II', title: 'Wedding Collection II', script: 'Royal Ceremonies', accent: 'Grand Ceremonies', images: c.weddingCollection2.images },
                 { id: 'collection-1', shortLabel: 'Wedding Collection I', title: 'Wedding Collection I', script: 'Timeless Grace', accent: 'Editorial Portraits', images: c.weddingCollection1.images },
                 { id: 'vikas-rinkal', shortLabel: 'Vikas & Rinkal', title: 'Vikas & Rinkal', script: 'Vikas & Rinkal', accent: 'Couple Story', images: c.vikasRinkal.images }
-            ]
+            ],
+            onSelect: function (album) {
+                if (standardMountedReady) {
+                    closeMohitAlphaFolder();
+                    switchWeddingHeroVideo(album.id);
+                }
+            }
         });
+        standardMountedReady = true;
 
-        // Clicking any standard collection tab closes Mohit & Alpha folder cleanly
-        if (albumTabsEl) {
-            albumTabsEl.querySelectorAll('.lf-album-tab').forEach(function (btn) {
-                btn.addEventListener('click', closeMohitAlphaFolder);
-            });
-        }
-
-        // 2. Mohit & Alpha Folder Chapters (Wedding, Sangeet, Bollywood Night, Haldi)
+        // 2. Mohit & Alpha Folder Chapters (FIRST & DEFAULT — includes Wedding Collection II photos)
         window.LunaroGallery.mount({
             containerId: 'mohitAlphaGallery',
             tabsId: 'mohitAlphaTabs',
@@ -423,9 +429,10 @@ document.addEventListener('DOMContentLoaded', function () {
             pageSize: 18,
             albums: [
                 { id: 'mohit-alpha-wedding', shortLabel: 'Wedding', title: 'Mohit & Alpha — Wedding', accent: 'Chapter 01 • Sacred Vows', images: c.mohitAlphaWedding.images },
-                { id: 'mohit-alpha-sangeet', shortLabel: 'Sangeet', title: 'Mohit & Alpha — Sangeet', accent: 'Chapter 02 • Rhythm & Lights', images: c.mohitAlphaSangeet.images },
-                { id: 'mohit-alpha-bollywood', shortLabel: 'Bollywood Night (Sangeet)', title: 'Mohit & Alpha — Bollywood Night', accent: 'Chapter 03 • Sangeet Celebration', images: c.mohitAlphaBollywood.images },
-                { id: 'mohit-alpha-haldi', shortLabel: 'Haldi', title: 'Mohit & Alpha — Haldi', accent: 'Chapter 04 • Sunlit Hues', images: c.mohitAlphaHaldi.images }
+                { id: 'mohit-alpha-collection-2', shortLabel: 'Wedding II', title: 'Mohit & Alpha — Wedding Collection II', accent: 'Chapter 02 • Royal Ceremonies', images: c.weddingCollection2.images },
+                { id: 'mohit-alpha-sangeet', shortLabel: 'Sangeet', title: 'Mohit & Alpha — Sangeet', accent: 'Chapter 03 • Rhythm & Lights', images: c.mohitAlphaSangeet.images },
+                { id: 'mohit-alpha-bollywood', shortLabel: 'Bollywood Night (Sangeet)', title: 'Mohit & Alpha — Bollywood Night', accent: 'Chapter 04 • Sangeet Celebration', images: c.mohitAlphaBollywood.images },
+                { id: 'mohit-alpha-haldi', shortLabel: 'Haldi', title: 'Mohit & Alpha — Haldi', accent: 'Chapter 05 • Sunlit Hues', images: c.mohitAlphaHaldi.images }
             ]
         });
 
@@ -433,13 +440,25 @@ document.addEventListener('DOMContentLoaded', function () {
             mohitFolderBtn.addEventListener('click', openMohitAlphaFolder);
         }
 
-        // Deep-link support: Wedding.html#mohit-alpha or #mohit-alpha-*
+        // Deep-link support: open standard collection only if hash specifically matches it, otherwise default to Mohit & Alpha
         var hash = (window.location.hash || '').replace('#', '').toLowerCase();
-        if (hash === 'mohit-alpha' || hash.indexOf('mohit-alpha-') === 0) {
+        if (hash === 'collection-1' || hash === 'vikas-rinkal') {
+            closeMohitAlphaFolder();
+            switchWeddingHeroVideo(hash);
+            if (albumTabsEl) {
+                albumTabsEl.querySelectorAll('.lf-album-tab').forEach(function (t) {
+                    var on = t.dataset.albumId === hash;
+                    t.classList.toggle('is-active', on);
+                    t.setAttribute('aria-pressed', on ? 'true' : 'false');
+                });
+            }
+        } else {
             openMohitAlphaFolder();
-            var galSection = document.getElementById('wedding-gallery');
-            if (galSection) {
-                setTimeout(function () { galSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
+            if (hash === 'mohit-alpha' || hash.indexOf('mohit-alpha-') === 0) {
+                var galSection = document.getElementById('wedding-gallery');
+                if (galSection) {
+                    setTimeout(function () { galSection.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 150);
+                }
             }
         }
     }

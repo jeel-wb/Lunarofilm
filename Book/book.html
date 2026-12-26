@@ -4,314 +4,363 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Book Online — Reserve your cinematic wedding, pre-wedding, celebration, or brand film session with Lunaro Films.">
-    <title>Book Online - Lunaro Films</title>
+    <title>Book Online — Lunaro Films</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&family=Pinyon+Script&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link rel="icon" type="image/png" href="../assets/lunaro_exact_icon.png">
-    <link rel="stylesheet" href="../assets/Stylesheet/cinematic-3d.css">
-    <style>
-        :root {
-            --primary-font: 'Cormorant Garamond', Georgia, serif;
-            --secondary-font: 'Manrope', sans-serif;
-            --bg-color: #fdfcf8;
-            --pastel-highlight: #f2e8dc;
-            --accent-color: #d2b48c;
-            --luxury-gold: #a3895d;
-            --ink: #1a1a1a;
-            --text-color: #4a4a4a;
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body {
-            background: var(--bg-color);
-            color: var(--ink);
-            font-family: var(--secondary-font);
-            min-height: 100vh;
-            position: relative;
-        }
-
-        .lux-back-btn {
-            position: fixed; top: 24px; left: 28px; z-index: 100;
-            display: inline-flex; align-items: center; gap: 10px;
-            padding: 10px 20px; border-radius: 999px;
-            background: rgba(253, 252, 248, 0.94); color: var(--ink);
-            border: 1px solid rgba(163, 137, 93, 0.45);
-            text-decoration: none; font-size: 0.74rem; font-weight: 700;
-            letter-spacing: 0.18em; text-transform: uppercase;
-            backdrop-filter: blur(8px);
-            transition: background 0.3s ease, color 0.3s ease;
-        }
-        .lux-back-btn:hover { background: var(--ink); color: var(--bg-color); }
-
-        .booking-layout {
-            max-width: 1180px;
-            margin: 0 auto;
-            padding: 96px 24px 72px;
-            display: grid;
-            grid-template-columns: minmax(260px, 0.82fr) minmax(0, 1.18fr);
-            gap: 48px;
-            align-items: start;
-        }
-
-        .booking-aside {
-            position: sticky;
-            top: 96px;
-        }
-        .page-header h1 {
-            font-family: var(--primary-font);
-            font-size: clamp(2.5rem, 4.6vw, 3.8rem);
-            line-height: 1.02;
-            color: var(--ink);
-            margin: 10px 0 14px;
-        }
-        .page-header p {
-            color: var(--text-color);
-            font-size: 0.96rem;
-            line-height: 1.7;
-            margin-bottom: 24px;
-        }
-        .divider {
-            width: 64px; height: 2px; background: var(--accent-color); margin-bottom: 28px;
-        }
-
-        .aside-photo-frame {
-            position: relative;
-            padding: 10px;
-            background: #fff;
-            border: 1px solid rgba(210, 180, 140, 0.5);
-            box-shadow: 0 24px 48px rgba(26, 22, 16, 0.1);
-            border-radius: 4px;
-            margin-bottom: 24px;
-        }
-        .aside-photo-frame img {
-            width: 100%;
-            aspect-ratio: 4 / 3;
-            object-fit: cover;
-            display: block;
-        }
-        .aside-contact-mini {
-            font-size: 0.88rem;
-            color: var(--text-color);
-            line-height: 1.8;
-        }
-        .aside-contact-mini a {
-            color: var(--ink);
-            font-weight: 600;
-            text-decoration: none;
-        }
-        .aside-contact-mini a:hover { color: var(--luxury-gold); }
-
-        .form-card-3d {
-            background: #fff;
-            border: 1px solid rgba(210, 180, 140, 0.5);
-            border-radius: 6px;
-            padding: 42px 40px;
-            box-shadow: 0 24px 54px rgba(26, 22, 16, 0.08);
-        }
-
-        .form-row {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 20px;
-            margin-bottom: 20px;
-        }
-        .input-box {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-bottom: 18px;
-        }
-        .form-row .input-box { margin-bottom: 0; }
-        .input-box label {
-            font-size: 0.74rem;
-            font-weight: 700;
-            letter-spacing: 0.16em;
-            text-transform: uppercase;
-            color: var(--ink);
-        }
-        .input-box input,
-        .input-box select,
-        .input-box textarea {
-            width: 100%;
-            padding: 13px 15px;
-            border: 1px solid rgba(163, 137, 93, 0.38);
-            border-radius: 4px;
-            background: var(--bg-color);
-            color: var(--ink);
-            font-family: var(--secondary-font);
-            font-size: 0.94rem;
-            transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
-        }
-        .input-box input:focus,
-        .input-box select:focus,
-        .input-box textarea:focus {
-            outline: none;
-            border-color: var(--luxury-gold);
-            background: #fff;
-            box-shadow: 0 0 0 3px rgba(210, 180, 140, 0.25);
-        }
-
-        .lux-submit-btn {
-            width: 100%;
-            margin-top: 8px;
-            padding: 16px 28px;
-            background: var(--ink);
-            color: var(--bg-color);
-            border: 1px solid var(--ink);
-            border-radius: 4px;
-            font-family: var(--secondary-font);
-            font-size: 0.8rem;
-            font-weight: 700;
-            letter-spacing: 0.22em;
-            text-transform: uppercase;
-            cursor: pointer;
-            transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
-        }
-        .lux-submit-btn:hover {
-            background: var(--luxury-gold);
-            border-color: var(--luxury-gold);
-            color: #fff;
-        }
-
-        .form-note {
-            margin-top: 14px;
-            font-size: 0.8rem;
-            color: #6b645c;
-            text-align: center;
-        }
-
-        @media (max-width: 900px) {
-            .booking-layout { grid-template-columns: 1fr; padding-top: 88px; gap: 32px; }
-            .booking-aside { position: static; }
-        }
-        @media (max-width: 600px) {
-            .form-card-3d { padding: 26px 20px; }
-            .form-row { grid-template-columns: 1fr; gap: 16px; }
-            .lux-back-btn { top: 16px; left: 16px; padding: 8px 16px; }
-        }
-    </style>
+    <link rel="stylesheet" href="booking.css">
 </head>
 <body>
+    <header class="bk-topbar">
+        <a href="../index.html" class="bk-back">
+            <i class="fas fa-arrow-left"></i>
+            <span>Back</span>
+        </a>
+        <a href="../index.html" class="bk-brand">
+            <img src="https://res.cloudinary.com/dgt2qa9fm/image/upload/v1783886823/logo-dark_iitq5w.png" alt="Lunaro Films Logo">
+            <span class="bk-brand-name">Lunaro Films</span>
+        </a>
+    </header>
 
-    <a href="../index.html" class="lux-back-btn">
-        <i class="fas fa-arrow-left"></i>
-        <span>Back</span>
-    </a>
+    <main class="bk-main">
+        <div class="bk-grid">
+            <aside class="bk-aside">
+                <span class="bk-script">Lunaro Films Studio</span>
+                <h1 class="bk-title">Reserve Your Story</h1>
+                <p class="bk-lead">
+                    Submit your event details to hold your date. Every request is added as <strong>Pending</strong> until our studio confirms availability, so double bookings are avoided.
+                </p>
+                <div class="bk-divider"></div>
 
-    <main class="booking-layout">
-        <aside class="booking-aside">
-            <header class="page-header">
-                <span class="lf-eyebrow">Lunaro Films Studio</span>
-                <h1>Reserve Your Story</h1>
-                <p>Fill in the details to schedule your cinematic session</p>
-                <div class="divider"></div>
-            </header>
+                <div class="bk-photo-card">
+                    <img src="https://res.cloudinary.com/dgt2qa9fm/image/upload/f_auto,q_auto,w_768/v1796931318/LFP00812_silb3z.jpg"
+                         alt="Lunaro Films Wedding Photography"
+                         loading="eager">
+                </div>
 
-            <div class="aside-photo-frame">
-                <img src="https://res.cloudinary.com/dgt2qa9fm/image/upload/f_auto,q_auto,w_768/v1796931318/LFP00812_silb3z.jpg"
-                     alt="Lunaro Films Wedding Photography"
-                     loading="eager">
-            </div>
+                <div class="bk-legend" aria-label="Date availability legend">
+                    <span class="bk-pill"><i class="bk-dot ok"></i> Available</span>
+                    <span class="bk-pill"><i class="bk-dot warn"></i> Pending Review</span>
+                    <span class="bk-pill"><i class="bk-dot err"></i> Booked</span>
+                </div>
 
-            <div class="aside-contact-mini">
-                <p><strong>Direct Studio Line:</strong> <a href="tel:+919558120427">+91 95581 20427</a></p>
-                <p><strong>Email:</strong> <a href="mailto:lunarofilms@gmail.com">lunarofilms@gmail.com</a></p>
-                <p>Ratnakar Nine Square, Vastrapur, Ahmedabad</p>
-            </div>
-        </aside>
+                <div class="bk-contact">
+                    <p><strong>Direct Studio Line:</strong> <a href="tel:+919558120427">+91 95581 20427</a></p>
+                    <p><strong>Studio Email:</strong> <a href="mailto:lunarofilms@gmail.com" id="bkStudioEmailLink">lunarofilms@gmail.com</a></p>
+                    <p>Ratnakar Nine Square, Vastrapur, Ahmedabad</p>
+                </div>
+            </aside>
 
-        <section class="luxury-form-section" aria-label="Booking Inquiry Form">
-            <div class="form-card-3d">
-                <form action="https://formsubmit.co/jeelsuthar1007@gmail.com" method="POST" id="bookingForm">
-                    <div class="form-row">
-                        <div class="input-box">
-                            <label for="bf-name">Full Name</label>
-                            <input type="text" id="bf-name" name="name" placeholder="Enter your name" autocomplete="name" required>
+            <section class="bk-card" aria-label="Booking Inquiry Form">
+                <form id="bookingForm" novalidate>
+                    <div class="bk-row">
+                        <div class="bk-field" data-field="name">
+                            <label for="bf-name">Full Name *</label>
+                            <input type="text" id="bf-name" name="name" placeholder="Enter your full name" autocomplete="name" required>
+                            <span class="bk-err-msg">Please enter your full name (minimum 3 letters).</span>
                         </div>
-                        <div class="input-box">
-                            <label for="bf-email">Email Address</label>
+                        <div class="bk-field" data-field="email">
+                            <label for="bf-email">Email Address *</label>
                             <input type="email" id="bf-email" name="email" placeholder="example@mail.com" autocomplete="email" required>
+                            <span class="bk-err-msg">Please enter a valid email address.</span>
                         </div>
                     </div>
 
-                    <div class="form-row">
-                        <div class="input-box">
-                            <label for="bf-mobile">Primary Number</label>
-                            <input type="tel" id="bf-mobile" name="mobile" placeholder="+91 00000 00000" autocomplete="tel" required>
+                    <div class="bk-row">
+                        <div class="bk-field" data-field="mobile">
+                            <label for="bf-mobile">Primary Number *</label>
+                            <input type="tel" id="bf-mobile" name="mobile" placeholder="10-digit mobile number" autocomplete="tel" required>
+                            <span class="bk-err-msg">Please enter a valid 10-digit mobile number.</span>
                         </div>
-                        <div class="input-box">
+                        <div class="bk-field" data-field="altMobile">
                             <label for="bf-alt">Alternate Number</label>
-                            <input type="tel" id="bf-alt" name="altMobile" placeholder="+91 00000 00000">
+                            <input type="tel" id="bf-alt" name="altMobile" placeholder="Optional backup number">
+                            <span class="bk-err-msg">Alternate number must be 10 digits.</span>
                         </div>
                     </div>
 
-                    <div class="form-row">
-                        <div class="input-box">
-                            <label for="bf-date">Event Date</label>
+                    <div class="bk-row">
+                        <div class="bk-field" data-field="date">
+                            <label for="bf-date">Event Date *</label>
                             <input type="date" id="bf-date" name="date" required>
+                            <span class="bk-err-msg">Please pick today or a future event date.</span>
+                            <div class="bk-date-status" id="bkDateStatus" role="status"></div>
                         </div>
-                        <div class="input-box">
-                            <label for="bf-time">Preferred Time</label>
+                        <div class="bk-field" data-field="time">
+                            <label for="bf-time">Preferred Time *</label>
                             <input type="time" id="bf-time" name="time" required>
+                            <span class="bk-err-msg">Please select a preferred event start time.</span>
                         </div>
                     </div>
 
-                    <div class="input-box">
-                        <label for="service">Service Type</label>
-                        <select name="service" id="service" onchange="checkOtherOption()" required>
-                            <option value="" disabled selected>Select an option</option>
-                            <option value="Wedding Film">Cinematic Wedding Film</option>
-                            <option value="Pre-Wedding">Pre-Wedding Story</option>
-                            <option value="Baby Shower">Sweet Baby Shower</option>
-                            <option value="Fashion Shooting">Fashion Shoot</option>
-                            <option value="Commercial">Commercial</option>
-                            <option value="Event">Event Coverage</option>
-                            <option value="Other">Other</option>
-                        </select>
+                    <div class="bk-row">
+                        <div class="bk-field" data-field="service">
+                            <label for="service">Service Type *</label>
+                            <select name="service" id="service" required>
+                                <option value="" disabled selected>Select an option</option>
+                                <option value="Wedding Film">Cinematic Wedding Film</option>
+                                <option value="Pre-Wedding">Pre-Wedding Story</option>
+                                <option value="Baby Shower">Sweet Baby Shower</option>
+                                <option value="Fashion Shooting">Fashion Shoot</option>
+                                <option value="Commercial">Commercial</option>
+                                <option value="Event">Event Coverage</option>
+                                <option value="Other">Other</option>
+                            </select>
+                            <span class="bk-err-msg">Please choose a service type.</span>
+                        </div>
+                        <div class="bk-field" data-field="venue">
+                            <label for="bf-venue">Venue / City *</label>
+                            <input type="text" id="bf-venue" name="venue" placeholder="Ex. Taj Skyline, Ahmedabad" required>
+                            <span class="bk-err-msg">Please enter the event venue or city.</span>
+                        </div>
                     </div>
 
-                    <div class="input-box" id="other-service-box" style="display: none;">
-                        <label for="other-service-input">Please Specify Your Requirement</label>
+                    <div class="bk-field" id="other-service-box" data-field="otherService" style="display: none;">
+                        <label for="other-service-input">Specify Your Requirement *</label>
                         <input type="text" id="other-service-input" placeholder="Ex. Music Video, Documentary, etc.">
+                        <span class="bk-err-msg">Please specify your custom requirement.</span>
                     </div>
 
-                    <div class="input-box">
-                        <label for="bf-desc">Event Description / Venue</label>
-                        <textarea id="bf-desc" name="description" rows="4" placeholder="Share your venue, city, dates, or vision..."></textarea>
+                    <div class="bk-field" data-field="description">
+                        <label for="bf-desc">Event Details / Vision</label>
+                        <textarea id="bf-desc" name="description" rows="4" placeholder="Share number of events, ceremonies, guest count, or film vision..."></textarea>
                     </div>
 
-                    <input type="hidden" name="_captcha" value="false">
-                    <input type="hidden" name="_subject" value="New Booking Request!">
-
-                    <button type="submit" class="lux-submit-btn">
-                        Confirm Booking
+                    <button type="submit" class="bk-submit" id="bkSubmitBtn">
+                        <i class="fas fa-paper-plane"></i>
+                        <span>Request Booking</span>
                     </button>
-                    <p class="form-note">Your inquiry is sent directly to the Lunaro Films team.</p>
+                    <p class="bk-note">
+                        Submitting marks your date as <strong>Pending</strong> and emails the studio for confirmation.
+                    </p>
                 </form>
-            </div>
-        </section>
+            </section>
+        </div>
     </main>
 
+    <script src="booking-config.js"></script>
     <script>
-        function checkOtherOption() {
-            var select = document.getElementById('service');
-            var otherBox = document.getElementById('other-service-box');
-            var otherInput = document.getElementById('other-service-input');
-            if (select.value === 'Other') {
-                otherBox.style.display = 'flex';
-                otherInput.required = true;
-                otherInput.name = 'otherService';
-            } else {
-                otherBox.style.display = 'none';
-                otherInput.required = false;
-                otherInput.removeAttribute('name');
-                otherInput.value = '';
+        (function () {
+            'use strict';
+            const LB = window.LunaroBooking;
+            const form = document.getElementById('bookingForm');
+            const submitBtn = document.getElementById('bkSubmitBtn');
+            const dateInput = document.getElementById('bf-date');
+            const dateStatus = document.getElementById('bkDateStatus');
+            const serviceSelect = document.getElementById('service');
+            const otherBox = document.getElementById('other-service-box');
+            const otherInput = document.getElementById('other-service-input');
+            const emailLink = document.getElementById('bkStudioEmailLink');
+
+
+
+            // Prevent selecting past dates
+            const today = new Date();
+            const pad = (n) => String(n).padStart(2, '0');
+            const todayStr = `${today.getFullYear()}-${pad(today.getMonth() + 1)}-${pad(today.getDate())}`;
+            dateInput.min = todayStr;
+
+            let currentDateAvailability = 'AVAILABLE';
+
+            serviceSelect.addEventListener('change', () => {
+                const isOther = serviceSelect.value === 'Other';
+                otherBox.style.display = isOther ? 'flex' : 'none';
+                otherInput.required = isOther;
+                if (!isOther) {
+                    otherInput.value = '';
+                    setFieldError('otherService', false);
+                }
+            });
+
+            function setFieldError(name, invalid) {
+                const box = form.querySelector(`[data-field="${name}"]`);
+                if (box) box.classList.toggle('is-invalid', Boolean(invalid));
             }
-        }
+
+            function cleanPhone(val) {
+                return String(val || '').replace(/\D/g, '').slice(-10);
+            }
+
+            function isValidEmail(val) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(val || '').trim());
+            }
+
+            function showDateStatus(state, text) {
+                dateStatus.className = 'bk-date-status show ' + state;
+                const icon = state === 'ok' ? 'fa-circle-check' : state === 'warn' ? 'fa-clock' : 'fa-circle-xmark';
+                dateStatus.innerHTML = `<i class="fas ${icon}"></i><span>${text}</span>`;
+            }
+
+            dateInput.addEventListener('change', async () => {
+                const val = dateInput.value;
+                if (!val) {
+                    dateStatus.className = 'bk-date-status';
+                    return;
+                }
+                if (val < todayStr) {
+                    setFieldError('date', true);
+                    showDateStatus('err', 'Past dates cannot be booked. Please pick a future date.');
+                    currentDateAvailability = 'PAST';
+                    return;
+                }
+                setFieldError('date', false);
+                showDateStatus('warn', 'Checking date availability…');
+                const res = await LB.checkDateAvailability(val);
+                currentDateAvailability = res.status || 'AVAILABLE';
+
+                if (currentDateAvailability === 'CONFIRMED') {
+                    showDateStatus('err', 'This date is already BOOKED & confirmed. Please choose another date.');
+                } else if (currentDateAvailability === 'PENDING') {
+                    showDateStatus('warn', 'This date has a PENDING request. You can still inquire as waitlist/pending.');
+                } else {
+                    showDateStatus('ok', 'Great news! This date is currently available.');
+                }
+            });
+
+            function validateAll() {
+                let ok = true;
+                const name = document.getElementById('bf-name').value.trim();
+                const email = document.getElementById('bf-email').value.trim();
+                const mobileRaw = document.getElementById('bf-mobile').value.trim();
+                const altRaw = document.getElementById('bf-alt').value.trim();
+                const dateVal = dateInput.value;
+                const timeVal = document.getElementById('bf-time').value;
+                const serviceVal = serviceSelect.value;
+                const venueVal = document.getElementById('bf-venue').value.trim();
+                const otherVal = otherInput.value.trim();
+
+                const nameBad = name.length < 3;
+                setFieldError('name', nameBad); if (nameBad) ok = false;
+
+                const emailBad = !isValidEmail(email);
+                setFieldError('email', emailBad); if (emailBad) ok = false;
+
+                const mobileBad = cleanPhone(mobileRaw).length !== 10;
+                setFieldError('mobile', mobileBad); if (mobileBad) ok = false;
+
+                const altBad = altRaw.length > 0 && cleanPhone(altRaw).length !== 10;
+                setFieldError('altMobile', altBad); if (altBad) ok = false;
+
+                const dateBad = !dateVal || dateVal < todayStr;
+                setFieldError('date', dateBad); if (dateBad) ok = false;
+
+                const timeBad = !timeVal;
+                setFieldError('time', timeBad); if (timeBad) ok = false;
+
+                const serviceBad = !serviceVal;
+                setFieldError('service', serviceBad); if (serviceBad) ok = false;
+
+                const venueBad = venueVal.length < 2;
+                setFieldError('venue', venueBad); if (venueBad) ok = false;
+
+                if (serviceVal === 'Other') {
+                    const otherBad = otherVal.length < 2;
+                    setFieldError('otherService', otherBad); if (otherBad) ok = false;
+                }
+
+                return ok;
+            }
+
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!validateAll()) {
+                    const firstErr = form.querySelector('.is-invalid input, .is-invalid select');
+                    if (firstErr) firstErr.focus();
+                    return;
+                }
+
+                const dateVal = dateInput.value;
+                if (currentDateAvailability === 'CONFIRMED') {
+                    window.location.href = 'unavailable.html?date=' + encodeURIComponent(dateVal);
+                    return;
+                }
+
+                const serviceVal = serviceSelect.value === 'Other'
+                    ? 'Other: ' + otherInput.value.trim()
+                    : serviceSelect.value;
+
+                const booking = {
+                    id: LB.generateId(dateVal),
+                    status: 'PENDING',
+                    name: document.getElementById('bf-name').value.trim(),
+                    email: document.getElementById('bf-email').value.trim(),
+                    mobile: cleanPhone(document.getElementById('bf-mobile').value),
+                    altMobile: document.getElementById('bf-alt').value.trim() ? cleanPhone(document.getElementById('bf-alt').value) : '',
+                    date: dateVal,
+                    time: document.getElementById('bf-time').value,
+                    service: serviceVal,
+                    venue: document.getElementById('bf-venue').value.trim(),
+                    description: document.getElementById('bf-desc').value.trim()
+                };
+
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i><span>Submitting…</span>';
+
+                // Live double-booking re-check before writing
+                const recheck = await LB.checkDateAvailability(dateVal);
+                if (recheck.status === 'CONFIRMED') {
+                    window.location.href = 'unavailable.html?date=' + encodeURIComponent(dateVal);
+                    return;
+                }
+
+                // 1. Preferred: Free Google Apps Script (Sheet + Calendar + Email Approve/Decline)
+                if (LB.CONFIG.APPS_SCRIPT_URL) {
+                    try {
+                        const res = await fetch(LB.CONFIG.APPS_SCRIPT_URL, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                            body: JSON.stringify(booking)
+                        });
+                        const data = await res.json();
+                        if (data.error === 'DATE_ALREADY_BOOKED') {
+                            window.location.href = 'unavailable.html?date=' + encodeURIComponent(dateVal);
+                            return;
+                        }
+                        if (data.id) booking.id = data.id;
+                    } catch (_) {
+                        // Fall through cleanly to local save + FormSubmit fallback
+                    }
+                } else {
+                    // 2. Fallback: Direct FormSubmit email to STUDIO_EMAIL
+                    try {
+                        await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(LB.CONFIG.STUDIO_EMAIL)}`, {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                            body: JSON.stringify({
+                                _subject: `[PENDING] New Booking ${booking.id}: ${booking.service} — ${booking.name}`,
+                                _template: 'table',
+                                _captcha: 'false',
+                                'Booking ID': booking.id,
+                                'Status': 'PENDING APPROVAL',
+                                'Client Name': booking.name,
+                                'Email': booking.email,
+                                'Primary Phone': '+91 ' + booking.mobile,
+                                'Alternate Phone': booking.altMobile ? '+91 ' + booking.altMobile : '—',
+                                'Event Date': booking.date,
+                                'Preferred Time': booking.time,
+                                'Service': booking.service,
+                                'Venue / City': booking.venue,
+                                'Notes': booking.description || '—'
+                            })
+                        });
+                    } catch (_) {}
+                }
+
+                LB.saveLocalBooking(booking);
+                const qp = new URLSearchParams({
+                    id: booking.id,
+                    status: booking.status,
+                    name: booking.name,
+                    date: booking.date,
+                    time: booking.time,
+                    service: booking.service,
+                    venue: booking.venue
+                });
+                window.location.href = 'thank-you.html?' + qp.toString();
+            });
+        })();
     </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
-    <script src="../assets/Script/cinematic-3d.js" defer></script>
 </body>
 </html>
